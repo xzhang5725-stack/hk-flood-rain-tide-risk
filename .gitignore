@@ -1,0 +1,26 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 大型数据与中间产物（数据集随研究交付，不入仓库）
+*.parquet
+*.npy
+*.pkl
+*.zip
+
+# 临时校验帧
+check_*.png
+chk_*.png
+_kw.wav
+
+# 部署/凭据
+.env
+.cred

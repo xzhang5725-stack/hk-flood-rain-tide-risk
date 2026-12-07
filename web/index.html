@@ -1,0 +1,606 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>算法赋能与治理边界 · 香港社区雨潮复合水浸风险研判</title>
+<style>
+/* ============================================================
+ * 设计系统 · 香港社区雨潮复合水浸风险研究
+ * 深海蓝主色 + 青绿强调 + 朱红风险 · 浅色背景投屏友好
+ * ============================================================ */
+
+:root {
+  /* 主色 */
+  --navy-900: #0a1f33;
+  --navy-800: #0f2a44;
+  --navy-700: #14395b;
+  --navy-600: #1a4a75;
+  --blue-500: #2c6fa8;
+  --blue-400: #4a90c2;
+  --blue-100: #e3eef7;
+  --blue-50:  #f1f7fc;
+
+  /* 强调色 */
+  --teal-600: #1f8a80;
+  --teal-500: #2a9d8f;
+  --teal-100: #e0f2ef;
+
+  /* 风险色 */
+  --risk-high: #e63946;
+  --risk-high-bg: #fdeaec;
+  --risk-mid: #e89a3c;
+  --risk-mid-bg: #fdf1e0;
+  --risk-low: #2a9d8f;
+  --risk-low-bg: #e3f3f0;
+
+  /* 中性 */
+  --ink-900: #10243a;
+  --ink-700: #2b4258;
+  --ink-500: #5a6f83;
+  --ink-400: #7d8fa0;
+  --ink-300: #a8b6c3;
+  --line: #dbe5ee;
+  --line-soft: #eaf0f6;
+  --paper: #ffffff;
+  --canvas: #f5f8fb;
+
+  /* 阴影 */
+  --shadow-sm: 0 2px 10px rgba(16, 36, 58, .06);
+  --shadow-md: 0 8px 30px rgba(16, 36, 58, .10);
+  --shadow-lg: 0 20px 60px rgba(16, 36, 58, .14);
+
+  /* 字体 */
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --maxw: 1240px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink-900);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+
+/* ---------- 通用容器 ---------- */
+.container { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; }
+.section { padding: 92px 0; position: relative; }
+.section-alt { background: linear-gradient(180deg, var(--blue-50), #fff); }
+
+/* ---------- 顶栏 ---------- */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 62px; display: flex; align-items: center;
+  background: rgba(255,255,255,.86);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.topbar-inner { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; width: 100%; display: flex; align-items: center; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 11px; font-weight: 700; color: var(--navy-800); font-size: 15px; white-space: nowrap; }
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 9px; flex: 0 0 auto;
+  background: linear-gradient(135deg, var(--navy-700), var(--teal-500));
+  display: grid; place-items: center; color: #fff; font-size: 15px;
+  box-shadow: 0 4px 12px rgba(42,157,143,.3);
+}
+.brand-sub { color: var(--ink-400); font-weight: 500; font-size: 12px; }
+.nav-links { display: flex; gap: 4px; margin-left: auto; }
+.nav-links a {
+  padding: 8px 14px; border-radius: 8px; color: var(--ink-500);
+  font-size: 13px; font-weight: 600; transition: .2s;
+}
+.nav-links a:hover { background: var(--blue-50); color: var(--navy-700); }
+.nav-links a.active { background: var(--navy-700); color: #fff; }
+.nav-toggle-dash {
+  background: var(--navy-700); color: #fff; padding: 9px 16px; border-radius: 9px;
+  font-size: 13px; font-weight: 700; border: none; transition: .2s; white-space: nowrap;
+}
+.nav-toggle-dash:hover { background: var(--navy-800); transform: translateY(-1px); }
+
+/* ---------- 章节标题 ---------- */
+.sec-head { margin-bottom: 44px; }
+.sec-kicker {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--teal-600); margin-bottom: 14px;
+}
+.sec-kicker::before { content: ''; width: 22px; height: 2px; background: var(--teal-500); border-radius: 2px; }
+.sec-title { font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; margin: 0 0 14px; color: var(--navy-900); }
+.sec-desc { font-size: 16px; color: var(--ink-500); max-width: 780px; margin: 0; }
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: var(--paper); border: 1px solid var(--line-soft);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+}
+.card-pad { padding: 26px 28px; }
+
+/* ---------- 徽章 ---------- */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; border-radius: 20px; font-size: 12px; font-weight: 700;
+}
+.badge-high { background: var(--risk-high-bg); color: var(--risk-high); }
+.badge-mid { background: var(--risk-mid-bg); color: #c47a1e; }
+.badge-low { background: var(--risk-low-bg); color: var(--risk-low); }
+.badge-blue { background: var(--blue-100); color: var(--navy-700); }
+
+/* ---------- 图表容器 ---------- */
+.chart { width: 100%; height: 340px; }
+.chart-sm { height: 280px; }
+.chart-lg { height: 420px; }
+
+/* ---------- 表格 ---------- */
+.tbl-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line-soft); background: #fff; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 620px; }
+table.tbl thead th {
+  background: var(--navy-800); color: #eaf2f9; text-align: left;
+  padding: 13px 16px; font-weight: 700; font-size: 12.5px; white-space: nowrap;
+}
+table.tbl tbody td { padding: 13px 16px; border-top: 1px solid var(--line-soft); color: var(--ink-700); vertical-align: top; }
+table.tbl tbody tr:hover { background: var(--blue-50); }
+table.tbl tbody tr:first-child td { border-top: none; }
+table.tbl .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+table.tbl .hl { color: var(--navy-800); font-weight: 700; }
+
+/* ---------- 滚动揭示动画 ---------- */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: .08s; }
+.reveal-d2 { transition-delay: .16s; }
+.reveal-d3 { transition-delay: .24s; }
+
+/* ---------- 数字滚动 ---------- */
+.counter { font-variant-numeric: tabular-nums; }
+
+/* ---------- 提示条 ---------- */
+.note {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 15px 18px; border-radius: var(--radius-sm);
+  background: #fff8e9; border-left: 3px solid var(--risk-mid);
+  color: #7a5a1e; font-size: 13.5px; line-height: 1.65;
+}
+.note-blue { background: var(--blue-50); border-left-color: var(--blue-500); color: var(--navy-700); }
+.note-red { background: #fdecee; border-left-color: var(--risk-high); color: #93222c; }
+.note .note-icon { flex: 0 0 auto; font-size: 15px; margin-top: 1px; }
+
+/* ---------- 页脚 ---------- */
+.footer {
+  background: var(--navy-900); color: #9fb3c6; padding: 40px 0;
+  font-size: 13px; text-align: center;
+}
+.footer strong { color: #dce8f2; }
+
+/* ---------- 灯箱 ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 300; background: rgba(6,20,34,.88);
+  display: none; align-items: center; justify-content: center; padding: 28px;
+  backdrop-filter: blur(4px);
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 100%; max-height: 88vh; border-radius: 10px; box-shadow: 0 24px 80px rgba(0,0,0,.5); }
+.lightbox-close {
+  position: absolute; top: 22px; right: 28px; width: 42px; height: 42px;
+  border-radius: 50%; border: 1px solid rgba(255,255,255,.3);
+  background: rgba(255,255,255,.1); color: #fff; font-size: 24px; line-height: 1;
+}
+.lightbox-close:hover { background: rgba(255,255,255,.22); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 860px) {
+  .container { padding: 0 20px; }
+  .section { padding: 64px 0; }
+  .nav-links { display: none; }
+  .brand-sub { display: none; }
+  .topbar-inner { padding: 0 20px; }
+}
+</style>
+<style>
+/* ========== 叙事页专属样式 ========== */
+.hero {
+  position: relative; overflow: hidden; min-height: 100vh; display: flex; flex-direction: column;
+  background: radial-gradient(1000px 600px at 78% 12%, rgba(42,157,143,.16), transparent 60%),
+              radial-gradient(900px 700px at 12% 88%, rgba(44,111,168,.20), transparent 60%),
+              linear-gradient(155deg, #0a1f33 0%, #123a5c 55%, #0e2b45 100%);
+  color: #fff;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0; opacity: .35;
+  background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(180deg, #000, transparent 85%);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%);
+}
+.hero-grid { position: relative; z-index: 2; flex: 1; display: flex; align-items: center; }
+.hero-inner { max-width: var(--maxw); margin: 0 auto; padding: 120px 32px 60px; width: 100%; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 9px; padding: 8px 16px; border-radius: 30px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22);
+  font-size: 13px; font-weight: 600; color: #d5e6f2; margin-bottom: 30px;
+}
+.hero-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #4fd1c5; box-shadow: 0 0 0 4px rgba(79,209,197,.18); }
+.hero h1 {
+  font-size: clamp(42px, 6.4vw, 84px); line-height: 1.12; font-weight: 900;
+  letter-spacing: -.03em; margin: 0 0 22px; max-width: 1000px;
+}
+.hero h1 .em {
+  background: linear-gradient(100deg, #6ee7d6, #8fd3f4);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-sub { font-size: clamp(17px, 2vw, 23px); color: #c3d8e8; max-width: 860px; line-height: 1.7; margin: 0 0 20px; font-weight: 400; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 12px 30px; color: #8fb0c8; font-size: 14px; margin-top: 34px; }
+.hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 42px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 11px;
+  font-weight: 700; font-size: 15px; border: none; transition: .25s;
+}
+.btn-primary { background: linear-gradient(120deg, #2a9d8f, #2c8ba8); color: #fff; box-shadow: 0 10px 30px rgba(42,157,143,.35); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(42,157,143,.5); }
+.btn-ghost { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.25); }
+.btn-ghost:hover { background: rgba(255,255,255,.16); }
+.hero-scroll {
+  position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center;
+  padding-bottom: 26px; color: #7fa2bd; font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+}
+.hero-scroll .mouse { width: 24px; height: 38px; border: 2px solid rgba(255,255,255,.35); border-radius: 13px; margin-bottom: 10px; position: relative; }
+.hero-scroll .mouse::after { content: ''; position: absolute; top: 7px; left: 50%; transform: translateX(-50%); width: 3px; height: 7px; border-radius: 2px; background: #6ee7d6; animation: scrolldot 1.8s infinite; }
+@keyframes scrolldot { 0%{opacity:0; transform:translate(-50%,0)} 40%{opacity:1} 100%{opacity:0; transform:translate(-50%,12px)} }
+
+/* 关键数字 */
+.kpi-band { background: #fff; border-bottom: 1px solid var(--line-soft); }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.kpi-item { padding: 30px 26px; text-align: center; border-right: 1px solid var(--line-soft); }
+.kpi-item:last-child { border-right: none; }
+.kpi-num { font-size: 44px; font-weight: 900; color: var(--navy-700); line-height: 1; font-variant-numeric: tabular-nums; }
+.kpi-num .suf { font-size: 20px; font-weight: 700; color: var(--teal-600); }
+.kpi-label { font-size: 14px; font-weight: 700; color: var(--ink-700); margin-top: 10px; }
+.kpi-note { font-size: 12px; color: var(--ink-400); margin-top: 3px; }
+
+/* 背景缺口卡 */
+.gap-card { position: relative; padding: 30px; height: 100%; }
+.gap-no { font-size: 46px; font-weight: 900; color: var(--blue-100); line-height: 1; position: absolute; top: 22px; right: 26px; }
+.gap-card h3 { font-size: 19px; margin: 0 0 12px; color: var(--navy-800); display: flex; align-items: center; gap: 10px; }
+.gap-card h3 .idx { width: 28px; height: 28px; border-radius: 8px; background: var(--navy-700); color: #fff; display: grid; place-items: center; font-size: 13px; }
+.gap-card p { color: var(--ink-500); font-size: 14px; margin: 0 0 16px; }
+.gap-evidence { background: var(--blue-50); border-radius: 9px; padding: 13px 15px; font-size: 12.5px; color: var(--navy-700); line-height: 1.7; }
+.gap-evidence b { color: var(--navy-900); }
+
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+/* 三分量 */
+.comp-card { padding: 26px; text-align: center; border-top: 4px solid; }
+.comp-icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; margin: 0 auto 14px; font-size: 22px; color: #fff; }
+.comp-name { font-weight: 800; font-size: 16px; color: var(--navy-800); margin-bottom: 6px; }
+.comp-desc { font-size: 13px; color: var(--ink-500); }
+
+/* 四维度 */
+.dim-row { display: grid; grid-template-columns: 70px 1fr 34px 1fr; gap: 14px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line-soft); }
+.dim-row:last-child { border-bottom: none; }
+.dim-name { font-weight: 800; font-size: 17px; color: var(--navy-800); }
+.dim-from { font-size: 13.5px; color: var(--ink-400); text-decoration: line-through; text-decoration-color: var(--ink-300); }
+.dim-arrow { color: var(--teal-500); font-size: 18px; text-align: center; }
+.dim-to { font-size: 13.5px; color: var(--navy-700); font-weight: 700; }
+.dim-detail { grid-column: 2 / -1; font-size: 12.5px; color: var(--ink-500); margin-top: -6px; padding-bottom: 4px; }
+
+/* 边界 */
+.boundary-list { display: flex; flex-direction: column; gap: 12px; }
+.boundary-item { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; background: var(--blue-50); border-radius: 10px; }
+.boundary-item .bi { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: var(--navy-700); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.boundary-item p { margin: 0; font-size: 13.5px; color: var(--navy-700); line-height: 1.7; }
+
+/* 技术路线 */
+.pipeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 10px; }
+.pipe-step { position: relative; padding: 0 12px; text-align: center; }
+.pipe-step:not(:last-child)::after { content: ''; position: absolute; top: 26px; right: -8px; width: 16px; height: 2px; background: var(--teal-500); z-index: 2; }
+.pipe-circle { width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center; background: linear-gradient(135deg, var(--navy-700), var(--teal-500)); color: #fff; font-weight: 800; font-size: 15px; box-shadow: 0 6px 18px rgba(42,157,143,.28); position: relative; z-index: 3; }
+.pipe-name { font-weight: 800; font-size: 15px; color: var(--navy-800); margin-bottom: 10px; }
+.pipe-io { font-size: 12px; color: var(--ink-500); line-height: 1.6; text-align: left; background: #fff; border: 1px solid var(--line-soft); border-radius: 9px; padding: 12px; }
+.pipe-io b { color: var(--navy-700); display: block; font-size: 11px; letter-spacing: .05em; margin-bottom: 2px; }
+.pipe-io .tools { color: var(--teal-600); font-size: 11px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); display: block; }
+
+/* 样本条 */
+.sample-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.sample-card { padding: 20px; text-align: center; }
+.sample-val { font-size: 27px; font-weight: 800; color: var(--navy-700); font-family: var(--font-mono); }
+.sample-label { font-size: 13px; font-weight: 700; color: var(--ink-700); margin-top: 6px; }
+.sample-sub { font-size: 11.5px; color: var(--ink-400); margin-top: 2px; }
+
+/* 变量组 */
+.vargroup { padding: 22px 24px; border-left: 4px solid; }
+.vargroup h4 { margin: 0 0 4px; font-size: 16px; color: var(--navy-800); display: flex; justify-content: space-between; align-items: center; }
+.vargroup .vlist { margin: 12px 0 0; padding: 0; list-style: none; }
+.vargroup .vlist li { padding: 7px 0 7px 16px; position: relative; font-size: 13px; color: var(--ink-700); border-top: 1px dashed var(--line-soft); }
+.vargroup .vlist li::before { content: ''; position: absolute; left: 0; top: 15px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .4; }
+.vargroup .vlist li em { display: block; font-style: normal; font-size: 11.5px; color: var(--ink-400); margin-top: 2px; }
+
+/* 地图 */
+.map-card { overflow: hidden; }
+.map-card .map-head { padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line-soft); }
+.map-card .map-head h4 { margin: 0; font-size: 15px; color: var(--navy-800); }
+.map-card .map-head .zoom-hint { font-size: 12px; color: var(--teal-600); font-weight: 600; }
+.map-card img { width: 100%; display: block; cursor: zoom-in; transition: transform .3s; }
+.map-card img:hover { transform: scale(1.015); }
+.map-cap { padding: 14px 22px; font-size: 12.5px; color: var(--ink-500); line-height: 1.7; background: var(--blue-50); }
+.chart-note { margin-top: 14px; padding: 11px 15px; border-left: 3px solid var(--teal-500); background: #f3faf8; border-radius: 0 9px 9px 0; font-size: 12.5px; color: var(--ink-500); line-height: 1.75; }
+.chart-note b { color: #1c6e64; margin-right: 2px; }
+.chart-note b.bn { color: var(--navy-700); }
+
+/* 发现卡 */
+.find-card { padding: 26px; height: 100%; display: flex; flex-direction: column; }
+.find-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.find-no { font-size: 32px; font-weight: 900; color: var(--blue-100); line-height: 1; }
+.find-tag { }
+.find-card h4 { font-size: 16px; margin: 0 0 10px; color: var(--navy-800); }
+.find-card p { font-size: 13px; color: var(--ink-500); margin: 0; line-height: 1.75; }
+
+/* 归因流程 */
+.fa-row { display: grid; grid-template-columns: 1fr 40px 1.2fr 40px 1.4fr; gap: 10px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+.fa-row:last-child { border-bottom: none; }
+.fa-box { padding: 13px 15px; border-radius: 9px; font-size: 12.5px; line-height: 1.6; height: 100%; }
+.fa-signal { background: var(--navy-800); color: #e8f1f8; font-weight: 700; }
+.fa-meaning { background: var(--blue-50); color: var(--navy-700); }
+.fa-action { background: var(--teal-100); color: #1c6e64; }
+.fa-arrow { text-align: center; color: var(--teal-500); font-size: 16px; }
+.fa-head { display: grid; grid-template-columns: 1fr 40px 1.2fr 40px 1.4fr; gap: 10px; padding: 0 0 10px; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--ink-400); text-transform: uppercase; }
+
+/* 清单表高亮 */
+.rank-pill { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--navy-700); color: #fff; font-weight: 800; font-size: 12px; }
+
+/* 洞察横幅 */
+.insight-banner {
+  background: linear-gradient(120deg, var(--navy-800), var(--navy-700)); color: #fff;
+  border-radius: var(--radius); padding: 28px 32px; display: flex; gap: 24px; align-items: center; margin: 28px 0;
+}
+.insight-banner .ib-icon { font-size: 34px; flex: 0 0 auto; }
+.insight-banner h4 { margin: 0 0 6px; font-size: 20px; }
+.insight-banner p { margin: 0; font-size: 13.5px; color: #bfd4e5; line-height: 1.7; }
+
+/* 预警等级 */
+.warn-card { border-radius: var(--radius); padding: 26px; border: 1px solid var(--line-soft); border-top: 4px solid; background: #fff; height: 100%; }
+.warn-head { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.warn-lv { width: 34px; height: 34px; border-radius: 9px; color: #fff; display: grid; place-items: center; font-weight: 800; }
+.warn-card h4 { margin: 0; font-size: 16px; color: var(--navy-800); }
+.warn-block { margin-bottom: 14px; }
+.warn-block .lbl { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--ink-400); text-transform: uppercase; margin-bottom: 5px; }
+.warn-block .val { font-size: 13px; color: var(--ink-700); line-height: 1.7; }
+
+/* 部门卡 */
+.dept-card { padding: 24px; height: 100%; }
+.dept-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.dept-icon { width: 40px; height: 40px; border-radius: 11px; color: #fff; display: grid; place-items: center; font-size: 18px; }
+.dept-head h4 { margin: 0; font-size: 17px; color: var(--navy-800); }
+.dept-head .role { font-size: 11.5px; color: var(--ink-400); }
+.dept-card ul { margin: 0 0 14px; padding-left: 0; list-style: none; }
+.dept-card ul li { position: relative; padding: 6px 0 6px 18px; font-size: 12.5px; color: var(--ink-700); line-height: 1.6; }
+.dept-card ul li::before { content: '›'; position: absolute; left: 2px; color: var(--teal-500); font-weight: 900; font-size: 15px; top: 5px; }
+.dept-bottom { font-size: 11.5px; color: #8a6a2a; background: #fff8e9; border-radius: 8px; padding: 10px 12px; line-height: 1.6; }
+
+/* 闭环 */
+.loop-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.loop-card { padding: 20px; position: relative; }
+.loop-stage { font-weight: 800; font-size: 15px; color: var(--navy-800); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.loop-stage .n { width: 24px; height: 24px; border-radius: 7px; background: var(--teal-500); color: #fff; display: grid; place-items: center; font-size: 12px; }
+.loop-line { margin-bottom: 8px; font-size: 12px; color: var(--ink-500); }
+.loop-line b { color: var(--navy-700); font-size: 11px; display: block; }
+.loop-trace { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 11px; color: var(--teal-600); }
+
+/* 分层 */
+.tier-row { display: grid; grid-template-columns: 120px 1fr 200px; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line-soft); }
+.tier-row:last-child { border: none; }
+.tier-name { font-weight: 800; color: #fff; padding: 8px 14px; border-radius: 8px; text-align: center; font-size: 14px; }
+.tier-content { font-size: 13px; color: var(--ink-700); }
+.tier-caution { font-size: 12px; color: var(--ink-400); text-align: right; }
+
+/* 约束卡 */
+.constraint-card { padding: 24px; height: 100%; }
+.constraint-head { display: flex; align-items: center; gap: 11px; margin-bottom: 14px; }
+.constraint-icon { width: 38px; height: 38px; border-radius: 10px; color: #fff; display: grid; place-items: center; font-size: 17px; }
+.constraint-card h4 { margin: 0; font-size: 15px; color: var(--navy-800); }
+.constraint-card ul { margin: 0; padding-left: 0; list-style: none; }
+.constraint-card ul li { position: relative; padding: 6px 0 6px 16px; font-size: 12.5px; color: var(--ink-600, var(--ink-500)); line-height: 1.65; }
+.constraint-card ul li::before { content: ''; position: absolute; left: 0; top: 13px; width: 5px; height: 5px; border-radius: 50%; background: var(--risk-mid); }
+
+/* 政策卡 */
+.policy-card { padding: 24px; height: 100%; border-top: 4px solid; }
+.policy-no { font-size: 12px; font-weight: 800; letter-spacing: .1em; color: var(--ink-400); }
+.policy-card h4 { margin: 6px 0 8px; font-size: 17px; color: var(--navy-800); }
+.policy-dir { font-size: 12px; color: var(--teal-600); font-weight: 700; margin-bottom: 12px; }
+.policy-owner { font-size: 11.5px; color: var(--ink-400); background: var(--blue-50); border-radius: 7px; padding: 8px 11px; margin-bottom: 14px; }
+.policy-card ul { margin: 0; padding-left: 0; list-style: none; }
+.policy-card ul li { position: relative; padding: 5px 0 5px 15px; font-size: 12px; color: var(--ink-700); line-height: 1.6; }
+.policy-card ul li::before { content: '·'; position: absolute; left: 3px; font-weight: 900; color: var(--navy-600); }
+
+/* 结论 */
+.concl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.concl-card { padding: 24px 26px; display: flex; gap: 16px; align-items: flex-start; border-left: 4px solid var(--teal-500); }
+.concl-n { font-size: 30px; font-weight: 900; color: var(--blue-100); line-height: 1; flex: 0 0 auto; }
+.concl-card p { margin: 0; font-size: 13.5px; color: var(--ink-700); line-height: 1.75; }
+
+/* 尾 CTA */
+.endcta { background: linear-gradient(135deg, #0a1f33, #14395b); color: #fff; text-align: center; padding: 80px 32px; }
+.endcta h3 { font-size: 32px; margin: 0 0 12px; font-weight: 800; }
+.endcta p { color: #a9c2d7; margin: 0 0 28px; font-size: 15px; }
+
+@media (max-width: 1000px) {
+  .pipeline { grid-template-columns: 1fr; gap: 16px; }
+  .pipe-step::after { display: none; }
+  .grid-3, .grid-2, .concl-grid { grid-template-columns: 1fr; }
+  .kpi-grid, .sample-grid, .loop-grid { grid-template-columns: repeat(2, 1fr); }
+  .fa-row, .fa-head { grid-template-columns: 1fr; }
+  .fa-arrow { transform: rotate(90deg); }
+  .dim-row { grid-template-columns: 60px 1fr; }
+  .dim-detail { grid-column: 1 / -1; }
+  .tier-row { grid-template-columns: 1fr; }
+  .tier-caution { text-align: left; }
+}
+@media (max-width: 640px) {
+  .kpi-grid, .sample-grid, .loop-grid { grid-template-columns: 1fr; }
+  .kpi-item { border-right: none; border-bottom: 1px solid var(--line-soft); }
+}
+.nav-toggle-dash.nav-sm { padding: 8px 12px; font-size: 12px; }
+.nav-toggle-dash.nav-live { background: linear-gradient(135deg,#1f8a80,#2c6fa8); box-shadow: 0 3px 12px rgba(42,157,143,.32); }
+</style>
+</head><body><header class="topbar"><div class="topbar-inner"><a class="brand" href="#top"><span class="brand-mark">≋</span><span>雨潮风险研判 <span class="brand-sub">/ 答辩成果</span></span></a><nav class="nav-links"><a href="#bg">背景</a><a href="#frame">框架</a><a href="#method">方法</a><a href="#result">结果</a><a href="#list">清单</a><a href="#use">落地</a><a href="#gov">治理</a></nav><a href="data-hub.html" class="nav-toggle-dash nav-sm" style="margin-right:7px">数据实证 ↗</a><a href="gis.html" class="nav-toggle-dash nav-sm" style="margin-right:7px">空间分析 ↗</a><a href="live.html" class="nav-toggle-dash nav-sm nav-live" style="margin-right:7px">实时研判 ↗</a><a href="dashboard.html" class="nav-toggle-dash nav-sm">数据看板 ↗</a></div></header><section class="hero" id="top"><div class="hero-grid"><div class="hero-inner"><div class="hero-badge"><span class="dot"></span>香港社区 · 雨潮复合水浸风险研判</div><h1>算法赋能与<br><span class="em">治理边界</span></h1><p class="hero-sub">基于可解释机器学习的香港社区雨潮复合水浸风险研判与跨部门协同</p><div class="hero-meta"><span>◈ 空间单元：500m 网格 → 211 规划统计小区</span><span>◈ 核心模型：XGBoost + SHAP</span><span>◈ 数据：全公开开放源</span></div><div class="hero-actions"><a href="#bg" class="btn btn-primary">开始浏览 ↓</a><a href="dashboard.html" class="btn btn-ghost">交互看板 ↗</a><a href="gis.html" class="btn btn-ghost">三维地形 ↗</a><a href="data-hub.html" class="btn btn-ghost">数据实证中心 ↗</a></div></div></div><div class="hero-scroll"><div class="mouse"></div>Scroll to explore</div></section><div class="kpi-band"><div class="container"><div class="kpi-grid" id="kpiGrid"></div></div></div><section class="section" id="bg"><div class="container"><div class="sec-head reveal"><div class="sec-kicker">01 · Why</div><h2 class="sec-title">为什么需要社区级水浸风险研判</h2><p class="sec-desc">年度总量接近常年，降雨却更集中。按年总量配置的资源与实际风险之间，可能存在错位。</p></div><div class="grid-2 reveal" style="margin-bottom:28px"><div class="card card-pad"><div style="font-weight:800;color:var(--navy-800);margin-bottom:6px">年雨量与暴雨警告趋势</div><div style="font-size:12.5px;color:var(--ink-400);margin-bottom:10px">红/黑暴雨警告次数（次） · 2026 仅至 6 月底</div><div id="rainChart" class="chart chart-sm"></div><div class="chart-note"><b>作用</b>：一眼看出"年雨量接近常年、红黑警告次数却翻倍"的错位。<b class="bn">为什么做</b>：只看年总量会误判 2026 为正常年份，警告曲线揭示风险来自短时强降雨的集中程度——这正是本研究要解决的研判缺口。</div></div><div class="card card-pad"><div style="font-weight:800;color:var(--navy-800);margin-bottom:6px">三个真实成因</div><div style="font-size:12.5px;color:var(--ink-400);margin-bottom:14px">来自政府部门对 2026 年两场暴雨的正式答复</div><div class="boundary-list"><div class="boundary-item"><span class="bi">1</span><p><b>淤塞型</b>　泥沙、树叶、杂物随径流堵塞排水渠口（最常见）</p></div><div class="boundary-item"><span class="bi">2</span><p><b>溢漫型</b>　汇入平原河上游支流的水量超出天然河道排洪能力（5/20 打鼓岭）</p></div><div class="boundary-item"><span class="bi">3</span><p><b>顶托型</b>　河道出口正值高潮位，与持续大雨叠加，雨水排不出去（6/18 低洼地区）</p></div></div><div class="note note-blue" style="margin-top:16px"><span class="note-icon">◈</span><div>沿海城市的水浸难以只用雨量解释——<b>潮位和排水出口条件需要一并考虑</b>。</div></div></div></div><div class="grid-3" id="gapGrid"></div></div></section><section class="section section-alt" id="frame"><div class="container"><div class="sec-head reveal"><div class="sec-kicker">02 · Framework</div><h2 class="sec-title">概念框架与分析视角</h2><p class="sec-desc">以协同治理、韧性城市理论为支撑，在公开数据约束下把判断下沉到社区治理单元，重点讨论技术工具向治理流程的嵌入路径。</p></div><div class="grid-3 reveal" style="margin-bottom:26px" id="compGrid"></div><div class="grid-2"><div class="card card-pad reveal"><div style="font-weight:800;color:var(--navy-800);margin-bottom:8px">四维度：治理链条的四个转向</div><div id="dimBox"></div></div><div class="card card-pad reveal reveal-d1"><div style="font-weight:800;color:var(--navy-800);margin-bottom:12px">方法边界：三个"不"</div><div class="boundary-list" id="boundaryBox"></div><div class="note note-red" style="margin-top:16px"><span class="note-icon">!</span><div>模型输出是<b>相对风险排序</b>，不是经校准的真实水浸概率，也不构成提前两小时的预警结论。</div></div></div></div></div></section><section class="section" id="method"><div class="container"><div class="sec-head reveal"><div class="sec-kicker">03 · Method</div><h2 class="sec-title">研究设计：可复现的分析流程</h2><p class="sec-desc">全部使用公开开放数据、开源工具，数据/模型/分级规则相互分离，替换本地数据即可复用。</p></div><div class="card card-pad reveal" style="margin-bottom:26px"><div style="font-weight:800;color:var(--navy-800);margin-bottom:6px">技术路线五步</div><div style="font-size:12.5px;color:var(--ink-400);margin-bottom:26px">数据流单向传递，中间成果单独存档，便于复核和复用</div><div class="pipeline" id="pipelineBox"></div></div><div class="grid-2 reveal" style="margin-bottom:26px"><div class="card card-pad"><div style="font-weight:800;color:var(--navy-800);margin-bottom:12px">数据来源与用途</div><div class="tbl-wrap"><table class="tbl" id="sourceTable"><thead><tr><th>数据类别</th><th>来源</th><th>用途</th></tr></thead><tbody></tbody></table></div></div><div class="card card-pad"><div style="font-weight:800;color:var(--navy-800);margin-bottom:12px">样本规模</div><div class="sample-grid" id="sampleGrid"></div><div class="note note-blue" style="margin-top:18px"><span class="note-icon">◈</span><div>标签为<b>弱监督标签</b>：官方红/黑雨归因窗口 ∩ 易涝空间规则，非逐宗核实的灾情记录。不做负样本抽样，保留完整时空结构。</div></div></div></div><div class="reveal"><div style="font-weight:800;color:var(--navy-800);margin-bottom:14px;font-size:17px">变量设计：四组变量，社会组不进模型</div><div class="grid-2" id="varGrid"></div><div class="note" style="margin-top:18px"><span class="note-icon">◈</span><div>脆弱性影响<b>受灾后果</b>、不影响受淹概率，放进模型会混杂两类信息、易把社会条件误读成致灾原因。社会组只在模型外用于"高风险中筛高脆弱"。</div></div></div></div></section><section class="section section-alt" id="result"><div class="container"><div class="sec-head reveal"><div class="sec-kicker">04 · Findings</div><h2 class="sec-title">历史格局与模型结果</h2><p class="sec-desc">遵循"记录事实—模型判断—治理解释"链条：历史个案还原过往，模型概率表征相似条件下的再发风险，脆弱性研判潜在受影响对象，三者互补不可替代。</p></div><div class="grid-2 reveal" style="margin-bottom:22px"><div class="card map-card"><div class="map-head"><h4>图 4-1　历史记录点位及易受水浸地点分布</h4><span class="zoom-hint">点击放大 ⊕</span></div><img src="assets/fig4-1-history-points.webp" alt="历史记录点位及易受水浸地点分布" width="1248" height="1282" loading="lazy" data-zoom><div class="map-cap">2014–2023 年 6 起可核证事件、36 处报道地点；蓝点按事件次数分 1/2/3 级，红叉为 4 处水浸黑点，橙三角为 26 处沿海低洼住宅区。<b>仅记录已上报、可核证位置，不能直接作为未来风险预测图。</b><span class="chart-note" style="display:block;margin:12px 22px 0"><b>作用</b>：把 6 起事件的 36 处报道落到空间上，看清聚集在哪。<b class="bn">为什么做</b>：历史报道是弱监督标签的唯一来源，它的聚集位置决定模型能学到什么、学不到什么。</span></div></div><div class="card map-card"><div class="map-head"><h4>图 4-2　统计小区历史个案频次核密度图</h4><span class="zoom-hint">点击放大 ⊕</span></div><img src="assets/fig4-2-kde.webp" alt="统计小区历史个案频次核密度图" width="1429" height="1283" loading="lazy" data-zoom><div class="map-cap">核密度按事件次数加权，6 起事件形成 54 次空间归因。个案明显向北区、元朗、屯门新界北部平原河网区与九龙、港岛东密集城区聚集。<b>反映历史聚集程度，非未来受淹概率；郊野低值属样本不足低估。</b><span class="chart-note" style="display:block;margin:12px 22px 0"><b>作用</b>：把个案频次平滑成密度面，量化"北新界平原河网 + 九龙港岛密集城区"两大聚集带。<b class="bn">为什么做</b>：密度面让"哪里反复出事"从点状个案变成可比较的空间信号，也为模型特征与热点检验提供参照。</span></div></div></div><div class="card map-card reveal" style="margin-bottom:28px"><div class="map-head"><h4>图 4-3　香港 500m 网格水浸风险模型预测图（测试期 2023-01 至 2026-09）</h4><span class="zoom-hint">点击放大 ⊕</span></div><img src="assets/fig4-3-prediction.webp" alt="500m网格水浸风险模型预测图" width="2600" height="802" loading="lazy" data-zoom><div class="map-cap">(a) 33 个暴雨警告事件日平均预测风险；(b) 1,336 个非事件日平均预测风险；(c) 事件日−非事件日差值，表征模型对降雨的响应强度。高值区并非仅在事件日出现，说明模型部分捕捉到地形与排水形成的固有易涝差异。<b>全部评分为弱监督下的相对风险排序，不是已校准的真实水浸概率。</b><span class="chart-note" style="display:block;margin:12px 22px 0"><b>作用</b>：对比事件日 / 非事件日 / 两者差值三张图。<b class="bn">为什么做</b>：差值图验证模型确实在响应降雨而非只记地形差异——这是弱监督结果可用作"相对排序"而非"绝对概率"的直观证据。</span></div></div><div class="card card-pad reveal" style="margin-bottom:26px"><div style="font-weight:800;color:var(--navy-800);margin-bottom:6px;font-size:17px">模型性能：时间外推测试集（2023-01 至 2026-09）</div><div style="font-size:12.5px;color:var(--ink-400);margin-bottom:18px">灰虚线 = ROC 随机基线 0.5，红虚线 = PR 正样本基线 0.085；阈值取 2022 年验证集 F1 最大点。悬停查看完整指标。</div><div id="perfChart" class="chart chart-lg"></div><div class="chart-note"><b>作用</b>：横向对比主模型、消融与基线两条标尺——条形为 ROC-AUC（排序能力），菱形为 PR-AUC（稀疏正样本下的命中能力）。<b class="bn">为什么做</b>：时间外推测试模拟"用过去训练、判未来"的真实使用场景；PR 菱形远离 0.085 正样本基线，说明在仅 8.5% 阳性的数据上仍有效，消融差异定位每组特征的贡献。</div><div class="tbl-wrap" style="margin-top:20px"><table class="tbl" id="perfTable"><thead><tr><th>模型</th><th>ROC-AUC</th><th>PR-AUC</th><th>Brier</th><th>召回率 / 精确率</th><th>阈值 τ</th></tr></thead><tbody></tbody></table></div><div class="note note-red" style="margin-top:18px"><span class="note-icon">!</span><div id="calibNote"></div></div></div><div class="grid-2" style="margin-bottom:26px"><div class="card card-pad reveal"><div style="font-weight:800;color:var(--navy-800);margin-bottom:6px">四组消融的关键发现</div><div style="font-size:12.5px;color:var(--ink-400);margin-bottom:16px">综合表现、消融、召回、基线四个维度</div><div id="findingsBox"></div></div><div class="card card-pad reveal reveal-d1"><div style="font-weight:800;color:var(--navy-800);margin-bottom:6px">版本与验证的重要说明</div><div style="font-size:12.5px;color:var(--ink-400);margin-bottom:16px">引用指标前务必阅读</div><div class="boundary-list" id="valBox"></div></div></div><div class="card card-pad reveal"><div style="font-weight:800;color:var(--navy-800);margin-bottom:6px;font-size:17px">从"变量排序"转向"致因链条"</div><div style="font-size:12.5px;color:var(--ink-400);margin-bottom:18px">SHAP 把单个样本预测拆成各特征贡献；模型信号必须和现场证据形成闭环</div><div class="fa-head"><div>模型信号</div><div></div><div>治理含义</div><div></div><div>可对应业务行动</div></div><div id="faBox"></div><div class="note" style="margin-top:18px"><span class="note-icon">◈</span><div>SHAP 输出仅为<b>统计关联信号</b>，不等同实际物理致灾结论，仅作为现场核查线索。树模型无法直接推导政策因果效应。</div></div></div></div></section><section class="section" id="list"><div class="container"><div class="sec-head reveal"><div class="sec-kicker">05 · Outputs</div><h2 class="sec-title">风险分级与候选核查清单</h2><p class="sec-desc">风险按评分分位分三级；高风险且社会脆弱性位于全港前四分位，取交集得到候选核查清单。清单用途限定为核查顺序，不是治理优先级。</p></div><div class="grid-3 reveal" style="margin-bottom:22px" id="tierGrid"></div><div class="card card-pad reveal" style="margin-bottom:20px"><div style="font-weight:800;color:var(--navy-800);margin-bottom:6px;font-size:16px">高风险—高脆弱统计小区候选核查清单（全 6 个）</div><div style="font-size:12.5px;color:var(--ink-400);margin-bottom:16px">双阈值：风险等级高（评分前 10%）∩ SVI 全港前四分位</div><div class="tbl-wrap"><table class="tbl" id="stpuTable"><thead><tr><th>核查序</th><th>统计小区</th><th>常住人口(2021)</th><th>SVI / 排名</th><th>测试期评分</th><th>说明</th></tr></thead><tbody></tbody></table></div></div><div class="insight-banner reveal"><div class="ib-icon">⚠</div><div id="insightBox"></div></div><div class="card card-pad reveal" style="margin-bottom:26px"><div style="font-weight:800;color:var(--navy-800);margin-bottom:6px;font-size:16px">评分高 ≠ 受影响人口多</div><div id="popChart" class="chart chart-sm"></div><div id="popChartNote" style="margin-top:6px;font-size:11.5px;color:var(--ink-400)"></div><div class="chart-note"><b>作用</b>：把评分前三的小区人口与全港小区均值（≈3.5 万）放在同一把尺子上。<b class="bn">为什么做</b>：防止把"评分排名"误读成"影响人数"——三条远低于均值的短条直观说明高分小区未必人口多，决策引用时必须并列表述风险与暴露人口，避免资源错配。</div></div><div class="card card-pad reveal"><div style="font-weight:800;color:var(--navy-800);margin-bottom:6px;font-size:16px">历史水浸事件报道地点候选核查清单（节选 3 个）</div><div style="font-size:12.5px;color:var(--ink-400);margin-bottom:16px">仅用于实地隐患复核与排水工程筛查，不能替代官方易涝地点台账</div><div class="tbl-wrap"><table class="tbl" id="blackTable"><thead><tr><th>优先序</th><th>黑点/地点</th><th>所在 STPU</th><th>预测风险</th><th>暴露/脆弱性</th><th>现场状态与建议</th></tr></thead><tbody></tbody></table></div></div></div></section><section class="section section-alt" id="use"><div class="container"><div class="sec-head reveal"><div class="sec-kicker">06 · Application</div><h2 class="sec-title">三级预警与部门落地场景</h2><p class="sec-desc">整套研判工具嵌入"常态更新—雨前研判—雨中响应—雨后复盘"闭环。模型不替代各部门法定权责，也不具备直接向公众发布预警的权限。</p></div><div class="grid-3" style="margin-bottom:26px" id="warnGrid"></div><div class="note note-blue reveal" style="margin-bottom:30px"><span class="note-icon">◈</span><div>这套三级预警规则是<b>现行暴雨警告体系下的社区配套行动指引</b>，不新增、修改法定警告级别。T1/T2 阈值需通过回测、模型校准、基层资源承载能力共同确定，不可直接取概率前 10% 分位。系统仅输出建议行动，必须由值班人员确认后执行。</div></div><div style="font-weight:800;color:var(--navy-800);margin-bottom:14px;font-size:17px" class="reveal">分部门应用场景</div><div class="grid-2" style="margin-bottom:26px" id="deptGrid"></div><div class="reveal"><div style="font-weight:800;color:var(--navy-800);margin-bottom:14px;font-size:17px">联动闭环与成果分层</div><div class="loop-grid" style="margin-bottom:20px" id="loopGrid"></div><div class="card card-pad"><div style="font-weight:800;color:var(--navy-800);margin-bottom:8px">面向不同主体的成果分层</div><div id="tierBox"></div></div></div></div></section><section class="section" id="gov"><div class="container"><div class="sec-head reveal"><div class="sec-kicker">07 · Boundaries</div><h2 class="sec-title">现实约束与治理边界</h2><p class="sec-desc">技术不能替代治理机制。厘清算法工具与行政决策的边界，规避技术决定论，是本研究的核心命题。</p></div><div class="grid-2" style="margin-bottom:30px" id="constraintGrid"></div><div class="reveal"><div style="font-weight:800;color:var(--navy-800);margin-bottom:14px;font-size:17px">政策建议：五个维度</div><div class="grid-3" id="policyGrid"></div></div></div></section><section class="section section-alt" id="conclusion"><div class="container"><div class="sec-head reveal"><div class="sec-kicker">08 · Conclusion</div><h2 class="sec-title">研究结论、局限与展望</h2></div><div class="concl-grid reveal" style="margin-bottom:30px" id="conclGrid"></div><div class="grid-2"><div class="card card-pad reveal"><div style="font-weight:800;color:var(--risk-high);margin-bottom:14px">◈ 研究局限</div><ul id="limitBox" style="margin:0;padding-left:0;list-style:none"></ul></div><div class="card card-pad reveal reveal-d1"><div style="font-weight:800;color:var(--teal-600);margin-bottom:14px">◈ 未来展望</div><ul id="outlookBox" style="margin:0;padding-left:0;list-style:none"></ul></div></div></div></section><section class="endcta"><h3>想深入探索数据？</h3><p>交互看板自由筛选模型与指标；数据实证中心呈现 20+ 张由真实交付数据实算的图表；空间分析中心可旋转三维地形、查看热点与空间自相关</p><div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a href="dashboard.html" class="btn btn-primary">进入数据看板 ↗</a><a href="gis.html" class="btn btn-ghost">空间分析中心 ↗</a><a href="data-hub.html" class="btn btn-ghost">数据实证中心 ↗</a></div></section><footer class="footer"><div class="container"><p><strong>算法赋能与治理边界</strong> · 基于可解释机器学习的香港社区雨潮复合水浸风险研判与跨部门协同</p><p style="font-size:12px;margin-top:8px;opacity:.7">数据全部来自公开开放源 · 模型评分非实测水浸概率</p></div></footer><div class="lightbox" id="lightbox"><button class="lightbox-close" id="lbClose">×</button><img id="lbImg" src="" alt=""></div>
+<script defer src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" onerror="(function(){var a=['https://unpkg.com/echarts@5.5.1/dist/echarts.min.js','vendor/echarts.min.js'],i=0;function go(){if(i>=a.length)return;var s=document.createElement('script');s.src=a[i++];s.onerror=go;document.head.appendChild(s)}go()})()"></script>
+<script defer src="data.js?v=482cc870"></script>
+<script>
+/* ============================================================
+ * 共用工具：主题、图表、动画、灯箱
+ * ============================================================ */
+
+const PALETTE = {
+  navy: '#14395b', navyDeep: '#0f2a44', blue: '#2c6fa8', blueLight: '#4a90c2',
+  teal: '#2a9d8f', tealLight: '#4fd1c5',
+  high: '#e63946', mid: '#e89a3c', low: '#2a9d8f',
+  ink: '#2b4258', inkLight: '#5a6f83', line: '#dbe5ee',
+  bg: '#ffffff',
+};
+
+const ECHARTS_FONT = '"PingFang SC","Microsoft YaHei",system-ui,sans-serif';
+
+/* 统一图表基础配置 */
+function chartBase() {
+  return {
+    textStyle: { fontFamily: ECHARTS_FONT, color: PALETTE.ink },
+    animationDuration: 900,
+    animationEasing: 'cubicOut',
+    grid: { left: 52, right: 24, top: 46, bottom: 44, containLabel: true },
+    tooltip: {
+      backgroundColor: 'rgba(15,42,68,.95)', borderWidth: 0,
+      textStyle: { color: '#fff', fontSize: 12.5, fontFamily: ECHARTS_FONT },
+      padding: [10, 14], extraCssText: 'border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.2)',
+    },
+  };
+}
+
+/* 初始化所有图表，响应式 */
+const _charts = [];
+function initChart(el, option) {
+  if (!el) return null;
+  const c = echarts.init(el, null, { renderer: 'canvas' });
+  c.setOption({ ...chartBase(), ...option });
+  _charts.push(c);
+  return c;
+}
+window.addEventListener('resize', () => _charts.forEach(c => c.resize()));
+
+/* 滚动揭示 */
+function setupReveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(e => e.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(e => io.observe(e));
+}
+
+/* 数字滚动 */
+function animateCounter(el, target, suffix = '') {
+  const dur = 1400, start = performance.now();
+  const step = (now) => {
+    const p = Math.min((now - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const val = Math.round(target * eased);
+    el.textContent = val.toLocaleString('en-US') + (p === 1 ? suffix : '');
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function setupCounters(root = document) {
+  const els = root.querySelectorAll('[data-count]');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(e => animateCounter(e, +e.dataset.count, e.dataset.suffix || ''));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        animateCounter(en.target, +en.target.dataset.count, en.target.dataset.suffix || '');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  els.forEach(e => io.observe(e));
+}
+
+/* 灯箱 */
+function setupLightbox() {
+  const lb = document.getElementById('lightbox');
+  const img = document.getElementById('lbImg');
+  if (!lb) return;
+  document.querySelectorAll('[data-zoom]').forEach(el => {
+    el.addEventListener('click', () => { img.src = el.src; lb.classList.add('open'); });
+  });
+  const close = () => lb.classList.remove('open');
+  document.getElementById('lbClose')?.addEventListener('click', close);
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+}
+
+/* 导航高亮（只处理 # 锚点链接，页面跳转链接与带查询参数的链接不参与） */
+function setupNavHighlight() {
+  const links = document.querySelectorAll('.nav-links a');
+  if (!links.length) return;
+  const sections = [...links]
+    .map(a => (a.getAttribute('href') || '').split('?')[0])
+    .filter(h => h.startsWith('#') && h.length > 1)
+    .map(h => { try { return document.querySelector(h); } catch (e) { return null; } })
+    .filter(Boolean);
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        links.forEach(a => {
+          const h = (a.getAttribute('href') || '').split('?')[0];
+          a.classList.toggle('active', h === '#' + en.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => io.observe(s));
+}
+
+/* 通用小工具 */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function el(html) { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function pct(n) { return (n * 100).toFixed(1) + '%'; }
+
+/* 让站内页面跳转继承当前查询参数（线上分享的 sharecode 必须保留，否则 403） */
+function inheritQueryOnNav() {
+  const qs = window.location.search;
+  if (!qs) return;
+  document.querySelectorAll('a[href]').forEach(a => {
+    const href = a.getAttribute('href');
+    // 只处理本项目的页面锚点，跳过外部链接、锚点、资源
+    if (/^(index|dashboard|data-hub|gis|live)\.html(#.*)?$/.test(href)) {
+      a.setAttribute('href', href + (href.includes('?') ? '&' : '?') + qs.slice(1));
+    }
+  });
+}
+
+/* 页面通用初始化 */
+function initCommon() {
+  inheritQueryOnNav();
+  setupReveal();
+  setupCounters();
+  setupLightbox();
+  setupNavHighlight();
+}
+</script>
+<script defer src="assets/narrative.js?v=f25672be"></script>
+</body></html>

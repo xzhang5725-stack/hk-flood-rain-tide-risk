@@ -1,0 +1,572 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>空间分析 · 香港社区雨潮复合水浸风险研判</title>
+<style>
+/* ============================================================
+ * 设计系统 · 香港社区雨潮复合水浸风险研究
+ * 深海蓝主色 + 青绿强调 + 朱红风险 · 浅色背景投屏友好
+ * ============================================================ */
+
+:root {
+  /* 主色 */
+  --navy-900: #0a1f33;
+  --navy-800: #0f2a44;
+  --navy-700: #14395b;
+  --navy-600: #1a4a75;
+  --blue-500: #2c6fa8;
+  --blue-400: #4a90c2;
+  --blue-100: #e3eef7;
+  --blue-50:  #f1f7fc;
+
+  /* 强调色 */
+  --teal-600: #1f8a80;
+  --teal-500: #2a9d8f;
+  --teal-100: #e0f2ef;
+
+  /* 风险色 */
+  --risk-high: #e63946;
+  --risk-high-bg: #fdeaec;
+  --risk-mid: #e89a3c;
+  --risk-mid-bg: #fdf1e0;
+  --risk-low: #2a9d8f;
+  --risk-low-bg: #e3f3f0;
+
+  /* 中性 */
+  --ink-900: #10243a;
+  --ink-700: #2b4258;
+  --ink-500: #5a6f83;
+  --ink-400: #7d8fa0;
+  --ink-300: #a8b6c3;
+  --line: #dbe5ee;
+  --line-soft: #eaf0f6;
+  --paper: #ffffff;
+  --canvas: #f5f8fb;
+
+  /* 阴影 */
+  --shadow-sm: 0 2px 10px rgba(16, 36, 58, .06);
+  --shadow-md: 0 8px 30px rgba(16, 36, 58, .10);
+  --shadow-lg: 0 20px 60px rgba(16, 36, 58, .14);
+
+  /* 字体 */
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --maxw: 1240px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink-900);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+
+/* ---------- 通用容器 ---------- */
+.container { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; }
+.section { padding: 92px 0; position: relative; }
+.section-alt { background: linear-gradient(180deg, var(--blue-50), #fff); }
+
+/* ---------- 顶栏 ---------- */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 62px; display: flex; align-items: center;
+  background: rgba(255,255,255,.86);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.topbar-inner { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; width: 100%; display: flex; align-items: center; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 11px; font-weight: 700; color: var(--navy-800); font-size: 15px; white-space: nowrap; }
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 9px; flex: 0 0 auto;
+  background: linear-gradient(135deg, var(--navy-700), var(--teal-500));
+  display: grid; place-items: center; color: #fff; font-size: 15px;
+  box-shadow: 0 4px 12px rgba(42,157,143,.3);
+}
+.brand-sub { color: var(--ink-400); font-weight: 500; font-size: 12px; }
+.nav-links { display: flex; gap: 4px; margin-left: auto; }
+.nav-links a {
+  padding: 8px 14px; border-radius: 8px; color: var(--ink-500);
+  font-size: 13px; font-weight: 600; transition: .2s;
+}
+.nav-links a:hover { background: var(--blue-50); color: var(--navy-700); }
+.nav-links a.active { background: var(--navy-700); color: #fff; }
+.nav-toggle-dash {
+  background: var(--navy-700); color: #fff; padding: 9px 16px; border-radius: 9px;
+  font-size: 13px; font-weight: 700; border: none; transition: .2s; white-space: nowrap;
+}
+.nav-toggle-dash:hover { background: var(--navy-800); transform: translateY(-1px); }
+
+/* ---------- 章节标题 ---------- */
+.sec-head { margin-bottom: 44px; }
+.sec-kicker {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--teal-600); margin-bottom: 14px;
+}
+.sec-kicker::before { content: ''; width: 22px; height: 2px; background: var(--teal-500); border-radius: 2px; }
+.sec-title { font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; margin: 0 0 14px; color: var(--navy-900); }
+.sec-desc { font-size: 16px; color: var(--ink-500); max-width: 780px; margin: 0; }
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: var(--paper); border: 1px solid var(--line-soft);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+}
+.card-pad { padding: 26px 28px; }
+
+/* ---------- 徽章 ---------- */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; border-radius: 20px; font-size: 12px; font-weight: 700;
+}
+.badge-high { background: var(--risk-high-bg); color: var(--risk-high); }
+.badge-mid { background: var(--risk-mid-bg); color: #c47a1e; }
+.badge-low { background: var(--risk-low-bg); color: var(--risk-low); }
+.badge-blue { background: var(--blue-100); color: var(--navy-700); }
+
+/* ---------- 图表容器 ---------- */
+.chart { width: 100%; height: 340px; }
+.chart-sm { height: 280px; }
+.chart-lg { height: 420px; }
+
+/* ---------- 表格 ---------- */
+.tbl-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line-soft); background: #fff; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 620px; }
+table.tbl thead th {
+  background: var(--navy-800); color: #eaf2f9; text-align: left;
+  padding: 13px 16px; font-weight: 700; font-size: 12.5px; white-space: nowrap;
+}
+table.tbl tbody td { padding: 13px 16px; border-top: 1px solid var(--line-soft); color: var(--ink-700); vertical-align: top; }
+table.tbl tbody tr:hover { background: var(--blue-50); }
+table.tbl tbody tr:first-child td { border-top: none; }
+table.tbl .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+table.tbl .hl { color: var(--navy-800); font-weight: 700; }
+
+/* ---------- 滚动揭示动画 ---------- */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: .08s; }
+.reveal-d2 { transition-delay: .16s; }
+.reveal-d3 { transition-delay: .24s; }
+
+/* ---------- 数字滚动 ---------- */
+.counter { font-variant-numeric: tabular-nums; }
+
+/* ---------- 提示条 ---------- */
+.note {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 15px 18px; border-radius: var(--radius-sm);
+  background: #fff8e9; border-left: 3px solid var(--risk-mid);
+  color: #7a5a1e; font-size: 13.5px; line-height: 1.65;
+}
+.note-blue { background: var(--blue-50); border-left-color: var(--blue-500); color: var(--navy-700); }
+.note-red { background: #fdecee; border-left-color: var(--risk-high); color: #93222c; }
+.note .note-icon { flex: 0 0 auto; font-size: 15px; margin-top: 1px; }
+
+/* ---------- 页脚 ---------- */
+.footer {
+  background: var(--navy-900); color: #9fb3c6; padding: 40px 0;
+  font-size: 13px; text-align: center;
+}
+.footer strong { color: #dce8f2; }
+
+/* ---------- 灯箱 ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 300; background: rgba(6,20,34,.88);
+  display: none; align-items: center; justify-content: center; padding: 28px;
+  backdrop-filter: blur(4px);
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 100%; max-height: 88vh; border-radius: 10px; box-shadow: 0 24px 80px rgba(0,0,0,.5); }
+.lightbox-close {
+  position: absolute; top: 22px; right: 28px; width: 42px; height: 42px;
+  border-radius: 50%; border: 1px solid rgba(255,255,255,.3);
+  background: rgba(255,255,255,.1); color: #fff; font-size: 24px; line-height: 1;
+}
+.lightbox-close:hover { background: rgba(255,255,255,.22); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 860px) {
+  .container { padding: 0 20px; }
+  .section { padding: 64px 0; }
+  .nav-links { display: none; }
+  .brand-sub { display: none; }
+  .topbar-inner { padding: 0 20px; }
+}
+</style>
+<style>
+/* ================= 空间分析页专属样式 ================= */
+body { background: var(--canvas); }
+
+.wrap { max-width: 1320px; margin: 0 auto; padding: 92px 32px 80px; }
+
+/* Hero */
+.gis-hero { padding: 26px 0 8px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 800;
+  letter-spacing: .16em; color: var(--teal-600); background: var(--teal-100);
+  padding: 6px 12px; border-radius: 20px; text-transform: uppercase;
+}
+.gis-hero h1 {
+  font-size: clamp(30px, 4vw, 46px); line-height: 1.18; letter-spacing: -.025em;
+  margin: 18px 0 14px; font-weight: 900; color: var(--navy-900);
+}
+.gis-hero h1 em {
+  font-style: normal; background: linear-gradient(100deg, var(--teal-600), var(--blue-500));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.gis-hero .lead { font-size: 15.5px; line-height: 1.85; color: var(--ink-500); max-width: 860px; margin: 0 0 6px; }
+.gis-hero .lead b { color: var(--navy-700); }
+
+.kpi-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 26px; }
+.kpi-box {
+  background: #fff; border: 1px solid var(--line-soft); border-radius: 12px; padding: 16px 16px 14px;
+  box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+}
+.kpi-box::after {
+  content: ''; position: absolute; right: -14px; top: -14px; width: 64px; height: 64px;
+  border-radius: 50%; background: var(--kpi-c, var(--blue-100)); opacity: .4;
+}
+.kpi-box .k-val { font-size: 27px; font-weight: 900; color: var(--navy-800); line-height: 1; font-variant-numeric: tabular-nums; position: relative; z-index: 1; }
+.kpi-box .k-val small { font-size: 13px; color: var(--teal-600); margin-left: 2px; }
+.kpi-box .k-lab { font-size: 12px; font-weight: 700; color: var(--ink-700); margin-top: 8px; position: relative; z-index: 1; }
+.kpi-box .k-sub { font-size: 10.5px; color: var(--ink-400); margin-top: 2px; position: relative; z-index: 1; }
+
+/* 章节 */
+.gsec { margin-top: 62px; scroll-margin-top: 82px; }
+.gsec-head { display: flex; align-items: flex-start; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
+.gsec-head > .gsec-num { margin-top: 5px; }
+.gsec-num {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 800; color: var(--teal-600);
+  border: 1px solid var(--teal-100); background: #fff; border-radius: 8px; padding: 5px 9px; letter-spacing: .06em;
+}
+.gsec h2 { font-size: 25px; font-weight: 850; color: var(--navy-900); margin: 0; letter-spacing: -.015em; }
+.gsec .gdesc { font-size: 13.5px; line-height: 1.8; color: var(--ink-500); margin: 6px 0 0; max-width: 900px; }
+
+.card {
+  background: #fff; border: 1px solid var(--line-soft); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); overflow: hidden;
+}
+.card-head { padding: 15px 18px 12px; border-bottom: 1px solid var(--line-soft); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.card-head h3 { margin: 0; font-size: 14px; font-weight: 800; color: var(--navy-800); }
+.card-head .tag {
+  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+  background: var(--blue-50); color: var(--blue-500); letter-spacing: .04em;
+}
+.card-note { padding: 12px 18px 15px; font-size: 12px; line-height: 1.75; color: var(--ink-500); background: #fbfdff; border-top: 1px solid var(--line-soft); }
+.card-note b { color: var(--navy-700); }
+
+/* 3D 舞台 */
+.gl-layout { display: grid; grid-template-columns: 1fr 268px; gap: 16px; align-items: stretch; }
+.gl-stage {
+  position: relative; height: 560px; border-radius: var(--radius); overflow: hidden;
+  background: linear-gradient(180deg, #f2f8fd 0%, #e2eef8 55%, #d3e5f2 100%);
+  border: 1px solid var(--line-soft); box-shadow: var(--shadow-sm);
+}
+.gl-stage canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.gl-stage canvas:active { cursor: grabbing; }
+.gl-hint {
+  position: absolute; left: 14px; bottom: 12px; font-size: 11px; color: #5c7d97;
+  background: rgba(255,255,255,.82); backdrop-filter: blur(6px); padding: 5px 10px; border-radius: 7px;
+  letter-spacing: .02em;
+}
+.gl-compass {
+  position: absolute; right: 14px; top: 12px; width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,.85); border: 1px solid var(--line); display: grid; place-items: center;
+  font-size: 10px; font-weight: 800; color: var(--navy-700);
+}
+.gl-tip {
+  position: absolute; pointer-events: none; opacity: 0; transition: opacity .12s;
+  background: rgba(10,31,51,.93); color: #eaf4fb; font-size: 11.5px; line-height: 1.6;
+  padding: 8px 11px; border-radius: 8px; max-width: 230px; z-index: 5;
+}
+.gl-tip b { color: #6ee7d6; font-weight: 800; }
+
+.gl-panel { display: flex; flex-direction: column; gap: 12px; }
+.gl-panel .pblock { background: #fff; border: 1px solid var(--line-soft); border-radius: 12px; padding: 13px 14px; box-shadow: var(--shadow-sm); }
+.pblock .pt { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; color: var(--ink-400); text-transform: uppercase; margin-bottom: 9px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font-size: 11.5px; font-weight: 700; padding: 6px 9px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: #fff; color: var(--ink-700); transition: .15s;
+}
+.chip:hover { border-color: var(--teal-500); color: var(--teal-600); }
+.chip.on { background: var(--navy-700); border-color: var(--navy-700); color: #fff; }
+
+.range-row { display: flex; align-items: center; gap: 10px; }
+.range-row input[type=range] { flex: 1; accent-color: var(--teal-600); }
+.range-row .rv { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--navy-700); width: 42px; text-align: right; }
+
+.toggle-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--ink-700); }
+.swt { width: 38px; height: 21px; border-radius: 12px; background: var(--line); position: relative; cursor: pointer; transition: .2s; flex: none; }
+.swt::after { content: ''; position: absolute; top: 2.5px; left: 2.5px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.swt.on { background: var(--teal-500); }
+.swt.on::after { transform: translateX(17px); }
+
+.legend-bar { height: 9px; border-radius: 5px; margin: 4px 0 6px; }
+.legend-ends { display: flex; justify-content: space-between; font-size: 10px; color: var(--ink-400); font-family: var(--font-mono); }
+
+.pick-card { font-size: 11.5px; line-height: 1.85; color: var(--ink-500); }
+.pick-card .row { display: flex; justify-content: space-between; gap: 8px; }
+.pick-card .row b { color: var(--navy-800); font-family: var(--font-mono); font-weight: 700; }
+
+/* 2D 地图 */
+.map-layout { display: grid; grid-template-columns: 1fr 236px; gap: 16px; }
+.map-stage {
+  position: relative; height: 560px; border-radius: var(--radius); overflow: hidden;
+  background: #e8f1f8; border: 1px solid var(--line-soft); box-shadow: var(--shadow-sm);
+}
+.map-stage canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+.map-legend {
+  position: absolute; right: 12px; bottom: 12px; background: rgba(255,255,255,.9);
+  border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; min-width: 132px;
+}
+.map-legend .lt { font-size: 10.5px; font-weight: 800; color: var(--navy-800); margin-bottom: 5px; }
+.map-legend .lg-ramp { height: 8px; border-radius: 4px; }
+.map-legend .lg-ends { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--ink-400); margin-top: 3px; font-family: var(--font-mono); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.seg button { border: 0; background: #fff; padding: 3px 9px; font-size: 11px; font-weight: 700; color: var(--ink-400); cursor: pointer; font-family: inherit; }
+.seg button.on { background: var(--navy-700); color: #fff; }
+.map-tools { position: absolute; left: 12px; top: 12px; display: flex; gap: 6px; }
+.mbtn {
+  width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--line); background: rgba(255,255,255,.92);
+  font-size: 14px; font-weight: 700; color: var(--navy-700); cursor: pointer; display: grid; place-items: center;
+}
+.mbtn:hover { border-color: var(--teal-500); color: var(--teal-600); }
+.map-tip {
+  position: absolute; pointer-events: none; opacity: 0; transition: opacity .1s; z-index: 6;
+  background: rgba(10,31,51,.94); color: #eaf4fb; font-size: 11px; line-height: 1.65;
+  padding: 8px 10px; border-radius: 7px; white-space: nowrap;
+}
+.map-tip b { color: #6ee7d6; }
+
+/* 图表网格 */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.lg-list { display: flex; flex-direction: column; gap: 4px; }
+.lg-item { display: flex; align-items: center; gap: 6px; font-size: 9.5px; color: var(--ink-500); white-space: nowrap; }
+.lg-dot { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+.mtr-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; margin-top: 8px; }
+.ml-row { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--ink-500); white-space: nowrap; }
+.ml-row span { width: 12px; height: 3px; border-radius: 2px; flex: none; }
+.chart { width: 100%; height: 320px; }
+.chart-lg { width: 100%; height: 400px; }
+
+.tbl-wrap { overflow: auto; max-height: 380px; }
+table.gt { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.gt th {
+  position: sticky; top: 0; background: #f4f9fd; color: var(--navy-800); font-weight: 800; text-align: left;
+  padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; z-index: 2; font-size: 11.5px;
+}
+table.gt td { padding: 8px 12px; border-bottom: 1px solid var(--line-soft); color: var(--ink-700); }
+table.gt tr:hover td { background: #f8fbfe; }
+table.gt td.num { font-family: var(--font-mono); text-align: right; font-variant-numeric: tabular-nums; }
+.badge { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; }
+.badge.hi { background: var(--risk-high-bg); color: #b32330; }
+.badge.mid { background: var(--risk-mid-bg); color: #9a6212; }
+.badge.lo { background: var(--risk-low-bg); color: #157a6e; }
+
+.stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.stat-mini { background: #f8fbfe; border: 1px solid var(--line-soft); border-radius: 10px; padding: 12px 13px; }
+.stat-mini .sm-v { font-size: 20px; font-weight: 900; color: var(--navy-800); font-variant-numeric: tabular-nums; line-height: 1; }
+.stat-mini .sm-l { font-size: 10.5px; font-weight: 700; color: var(--ink-400); margin-top: 6px; }
+
+.note-box {
+  margin-top: 16px; padding: 13px 16px; border-radius: 10px; background: #f7fbfe;
+  border-left: 3px solid var(--teal-500); font-size: 12.5px; line-height: 1.8; color: var(--ink-500);
+}
+.note-box b { color: var(--navy-800); }
+
+.gfoot { margin-top: 70px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.9; color: var(--ink-400); }
+
+@media (max-width: 1080px) {
+  .gl-layout, .map-layout { grid-template-columns: 1fr; }
+  .grid2, .grid3 { grid-template-columns: 1fr; }
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .stat-strip { grid-template-columns: repeat(2, 1fr); }
+  .wrap { padding: 84px 18px 60px; }
+}
+</style>
+<style>#bootTip{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:rgba(10,31,51,.92);color:#e8f3fb;font-size:12.5px;padding:9px 18px;border-radius:9px;box-shadow:0 6px 20px rgba(0,0,0,.22);transition:opacity .4s}#bootTip.gone{opacity:0;pointer-events:none}</style>
+</head><body><div id="bootTip">正在解码 5,517 个网格数据…</div><header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html"><span class="brand-mark">≋</span><span>雨潮风险研判 <span class="brand-sub">/ 空间分析</span></span></a><nav class="nav-links"><a href="index.html">叙事页</a><a href="dashboard.html">数据看板</a><a href="data-hub.html">数据实证</a><a href="live.html">实时研判</a><a href="#g-3d" class="active">三维地形</a><a href="#g-map">图层地图</a><a href="#g-hot">热点分析</a><a href="#g-lisa">空间自相关</a></nav><a href="index.html" class="nav-toggle-dash">返回叙事页 ↗</a></div></header><main class="wrap"><section class="gis-hero"><span class="eyebrow">GIS · 500 M GRID · 3D TERRAIN</span><h1>5,517 个 500 米网格的<br>空间统计与<em>高程底图</em></h1><p class="lead">
+ 网格位置取自交付包的 WGS84 经纬度（原表为香港 1980 坐标），高程取自 DEM。
+ Getis-Ord Gi*、Local Moran's I、核密度、缓冲区与剖面分析都在浏览器内用同一份网格数据计算，
+ 参数与权重写在页面源码中。
+ </p><div class="kpi-strip"><div class="kpi-box" style="--kpi-c:#cfe3f3"><div class="k-val" data-count="5517">0</div><div class="k-lab">有效网格</div><div class="k-sub">500 m × 500 m · 覆盖全港陆域</div></div><div class="kpi-box" style="--kpi-c:#d3efe9"><div class="k-val" data-count="887">0</div><div class="k-lab">网格最高高程 <small>m</small></div><div class="k-sub">大帽山一带 · 网格均值</div></div><div class="kpi-box" style="--kpi-c:#fbe3c8"><div class="k-val" data-count="1339">0</div><div class="k-lab">历史受淹命中格</div><div class="k-sub">占全部网格 24.3%</div></div><div class="kpi-box" style="--kpi-c:#fadadd"><div class="k-val" data-count="29">0</div><div class="k-lab">黄金事件点位</div><div class="k-sub">2018 山竹 19 处 + 2023 黑雨 10 处</div></div><div class="kpi-box" style="--kpi-c:#e3e0f5"><div class="k-val" data-count="8">0</div><div class="k-lab">邻域空间权重</div><div class="k-sub">Queen 8 邻域 · 用于 Gi* / LISA</div></div></div></section><section class="gsec" id="g-3d"><div class="gsec-head"><span class="gsec-num">01</span><div><h2>三维地形沙盘</h2><p class="gdesc">用 5,517 个网格的高程生成地形曲面，可拖拽旋转、滚轮缩放、点击网格查询属性。着色字段在高程、复合暴露度、人口密度、社会脆弱性等之间切换。</p></div></div><div class="gl-layout"><div class="gl-stage"><canvas id="gl3d"></canvas><div class="gl-compass">N</div><div class="gl-hint">拖拽旋转 · 滚轮缩放 · 右键平移 · 点击网格查询</div><div class="gl-tip" id="glTip"></div></div><aside class="gl-panel"><div class="pblock"><div class="pt">着色字段</div><div class="chips" id="glFields"></div></div><div class="pblock"><div class="pt">地表贴图</div><div class="toggle-row">航拍影像 <span class="swt" id="swtAerial"></span></div><div style="font-size:10.5px;color:var(--ink-400);margin-top:7px;line-height:1.6">开启后从地政总署拉取 z11 正射影像拼接，约 20 张瓦片</div></div><div class="pblock"><div class="pt">垂直夸张</div><div class="range-row"><input type="range" id="vexag" min="2" max="20" step="1" value="16"><span class="rv" id="vexagV">16.0×</span></div></div><div class="pblock"><div class="pt">视角</div><div class="toggle-row" style="margin-bottom:10px">自动旋转 <span class="swt on" id="autoRot"></span></div><div class="chips"><button class="chip" data-view="top">俯视</button><button class="chip" data-view="tilt">斜视</button><button class="chip" data-view="harbour">维港</button></div></div><div class="pblock"><div class="pt">图例 · <span id="glLegendName">高程</span></div><div class="legend-bar" id="glLegendBar"></div><div class="legend-ends"><span id="glLgMin">0</span><span id="glLgMax">1</span></div></div><div class="pblock"><div class="pt">网格查询</div><div class="pick-card" id="pickInfo">
+ 在地形上点击任意网格，这里会显示它的高程、暴露度、人口与所属社区。
+ </div></div></aside></div><div class="note-box"><b>怎么读这张图：</b>地形高度按真实 DEM 均值，水平方向 1 格 = 500 m，垂直方向按左侧倍数放大（默认 16×）以便肉眼分辨，山体高程做过轻度平滑以消除 500 m 单格噪点。
+ 香港的山地占比极高，<b>可开发的平地几乎全部集中在海拔 20 m 以下</b>——这正是水浸风险与城市人口高度重叠的地理根源。
+ </div></section><section class="gsec" id="g-map"><div class="gsec-head"><span class="gsec-num">02</span><div><h2>二维图层地图</h2><p class="gdesc">专题图层由 500 m 网格插值成连续色场，并按真实岸线裁边；可切换 9 个地理变量，支持缩放平移与逐格查询，并可叠加 29 处黄金事件点位。</p></div></div><div class="map-layout"><div class="map-stage"><canvas id="mapCanvas"></canvas><div class="map-tools"><button class="mbtn" id="zoomIn">+</button><button class="mbtn" id="zoomOut">−</button><button class="mbtn" id="zoomFit" style="width:auto;padding:0 10px;font-size:11px">复位</button><button class="mbtn" id="togglePts" style="width:auto;padding:0 10px;font-size:11px">黄金点</button><button class="mbtn" id="toggleMtr" style="width:auto;padding:0 10px;font-size:11px">港铁</button></div><div class="map-legend"><div class="lt" id="mapLgTitle">复合暴露度指数</div><div class="lg-ramp" id="mapLgRamp"></div><div class="lg-ends"><span id="mapLgMin">0</span><span id="mapLgMax">1</span></div></div><div class="map-tip" id="mapTip"></div></div><aside class="gl-panel"><div class="pblock"><div class="pt">专题图层</div><div class="chips" id="mapFields"></div></div><div class="pblock"><div class="pt">网格透明度</div><div class="range-row"><input type="range" id="mapAlpha" min="15" max="100" step="5" value="72"><span class="rv" id="mapAlphaV">72%</span></div></div><div class="pblock"><div class="pt">叠加要素</div><div class="toggle-row" style="margin-bottom:8px">黄金事件点 <span class="swt on" id="swtPts"></span></div><div class="toggle-row" style="margin-bottom:8px">港铁线路（简画） <span class="swt on" id="swtMtr"></span></div><div class="mtr-legend" id="mtrLegend"><div class="ml-row"><span style="background:#e2231a"></span>荃湾线</div><div class="ml-row"><span style="background:#00a651"></span>观塘线</div><div class="ml-row"><span style="background:#0075c2"></span>港岛线</div><div class="ml-row"><span style="background:#53b4e5"></span>东铁线</div><div class="ml-row"><span style="background:#8d5a2b"></span>屯马线</div><div class="ml-row"><span style="background:#f7943e"></span>东涌线</div><div class="ml-row"><span style="background:#00857a"></span>机场快线</div><div class="ml-row"><span style="background:#7d4999"></span>将军澳线</div><div class="ml-row"><span style="background:#a1c644"></span>南港岛线</div></div><div class="toggle-row">底图 <span class="seg" id="baseSeg"><button data-b="map" class="on">地图</button><button data-b="air">影像</button><button data-b="relief">晕渲</button></span></div></div><div class="pblock"><div class="pt">当前图层统计</div><div class="pick-card" id="layerStat">—</div></div></aside></div></section><section class="gsec" id="g-hot"><div class="gsec-head"><span class="gsec-num">03</span><div><h2>热点分析 · Getis-Ord Gi*</h2><p class="gdesc">Gi* 回答一个纯地理问题：某个网格的高值，究竟是"自己高"，还是"周围一圈都高"。红蓝区域是统计显著的热点与冷点（z &gt; 1.96 为 95% 置信，z &gt; 2.58 为 99%）。</p></div></div><div class="grid2"><div class="card"><div class="card-head"><h3>热点 / 冷点分布</h3><span class="tag">8 邻域权重 · 现场计算</span><div class="chips" id="hotFields" style="margin-left:auto"></div></div><div class="map-stage" style="height:420px;border:none;border-radius:0;box-shadow:none"><canvas id="hotCanvas"></canvas><div class="map-legend" style="min-width:112px"><div class="lt">Gi* 显著性</div><div class="lg-list"><div class="lg-item"><span class="lg-dot" style="background:#be1a26"></span>热点 99%</div><div class="lg-item"><span class="lg-dot" style="background:#eb6e54"></span>热点 95%</div><div class="lg-item"><span class="lg-dot" style="background:#4e7cbe"></span>冷点 95%</div><div class="lg-item"><span class="lg-dot" style="background:#1c488c"></span>冷点 99%</div></div></div></div></div><div class="card"><div class="card-head"><h3>z 值分布</h3><span class="tag">显著性阈值线</span></div><div class="chart" id="hotHist" style="height:420px"></div></div></div><div class="stat-strip" style="margin-top:16px"><div class="stat-mini"><div class="sm-v" id="hotN99">—</div><div class="sm-l">99% 显著热点格</div></div><div class="stat-mini"><div class="sm-v" id="hotN95">—</div><div class="sm-l">95% 显著热点格</div></div><div class="stat-mini"><div class="sm-v" id="coldN95">—</div><div class="sm-l">95% 显著冷点格</div></div><div class="stat-mini"><div class="sm-v" id="hotShare">—</div><div class="sm-l">显著格占全港比例</div></div></div><div class="note-box" id="hotCaption" style="display:none"></div><div class="note-box"><b>为什么用 Gi* 而不是直接看颜色深浅：</b>单个网格的高值可能是噪声；Gi* 把邻域一起纳入检验，只有当"自己高且邻居也高"时才判为热点。
+ 这能避免把孤立的、偶然的高分格误当成成片风险区——对跨部门调度而言，<b>成片才有行动意义</b>。
+ </div></section><section class="gsec" id="g-lisa"><div class="gsec-head"><span class="gsec-num">04</span><div><h2>空间自相关 · Local Moran's I</h2><p class="gdesc">全局 Moran's I 衡量"整体上是否空间聚集"，Local Moran's I 则把全港切成四类：高—高聚集、低—低聚集、高—低异常、低—高异常。答辩时最值得讲的是<b>高—低异常格</b>：周围都不高，唯独它高，通常是核查优先级最高、也最容易被平均数掩盖的地方。</p></div></div><div class="grid2"><div class="card"><div class="card-head"><h3>LISA 聚类地图</h3><span class="tag">99 次条件置换检验</span><div class="chips" id="lisaFields" style="margin-left:auto"></div></div><div class="map-stage" style="height:400px;border:none;border-radius:0;box-shadow:none"><canvas id="lisaCanvas"></canvas><div class="map-legend" style="min-width:112px"><div class="lt">LISA 聚类（p≤0.05）</div><div class="lg-list"><div class="lg-item"><span class="lg-dot" style="background:#d62d2d"></span>高—高 聚集</div><div class="lg-item"><span class="lg-dot" style="background:#2c5ea8"></span>低—低 聚集</div><div class="lg-item"><span class="lg-dot" style="background:#f7973c"></span>高—低 异常</div><div class="lg-item"><span class="lg-dot" style="background:#96c4e0"></span>低—高 异常</div></div></div></div></div><div class="card"><div class="card-head"><h3>Moran 散点图</h3><span class="tag" id="moranTag">全局 I = —</span></div><div class="chart" id="moranScatter" style="height:400px"></div></div></div><div class="grid3" style="margin-top:16px"><div class="stat-mini"><div class="sm-v" id="lisaHH">—</div><div class="sm-l">高—高聚集（热点核心）</div></div><div class="stat-mini"><div class="sm-v" id="lisaLL">—</div><div class="sm-l">低—低聚集（安全区）</div></div><div class="stat-mini"><div class="sm-v" id="lisaHL">—</div><div class="sm-l">高—低异常（优先核查）</div></div></div><div class="note-box" id="lisaCaption"></div></section><section class="gsec" id="g-kde"><div class="gsec-head"><span class="gsec-num">05</span><div><h2>核密度估计 · 事件热区</h2><p class="gdesc">把两场极端事件（2018 山竹、2023 黑雨）共 29 处黄金记录点做高斯核密度平滑，带宽可实时拖动。带宽小看到的是"点"，带宽大看到的是"片区"——这个滑块本身就说明了尺度选择如何影响结论。</p></div></div><div class="map-layout"><div class="map-stage" style="height:480px"><canvas id="kdeCanvas"></canvas><div class="map-legend"><div class="lt">事件密度</div><div class="lg-ramp" id="kdeLgRamp"></div><div class="lg-ends"><span>低</span><span>高</span></div></div></div><aside class="gl-panel"><div class="pblock"><div class="pt">核带宽</div><div class="range-row"><input type="range" id="kdeBw" min="300" max="4000" step="100" value="1200"><span class="rv" id="kdeBwV">1.2km</span></div></div><div class="pblock"><div class="pt">事件日期筛选</div><div class="chips" id="kdeDates"></div></div><div class="pblock"><div class="pt">热点前三</div><div class="pick-card" id="kdeTop">—</div></div></aside></div><div class="note-box"><b>读图提醒：</b>核密度是"记录密度"，不是"水浸概率密度"。记录点分布受通报渠道、居民报案意愿影响，存在<b>抽样偏差</b>——
+ 这也是论文把模型输出定位为"决策参考"而非"预警结论"的原因之一。
+ </div></section><section class="gsec" id="g-buf"><div class="gsec-head"><span class="gsec-num">06</span><div><h2>缓冲区与邻近性分析</h2><p class="gdesc">以每个黄金事件点为中心建 500 m / 1 km 缓冲区，统计圈内的网格数、平均暴露度与高风险格占比。这是最经典的 GIS 空间关系分析：把"点在哪儿"变成"点周围是什么"。</p></div></div><div class="grid2"><div class="card"><div class="card-head"><h3>缓冲区内平均暴露度</h3><span class="tag">按事件点排序</span></div><div class="chart-lg" id="bufChart"></div></div><div class="card"><div class="card-head"><h3>缓冲统计明细</h3><span class="tag" id="bufCount">—</span></div><div class="tbl-wrap" style="max-height:400px"><table class="gt" id="bufTable"><thead><tr><th>事件点</th><th>日期</th><th>500m 格数</th><th>500m 均暴露</th><th>1km 均暴露</th><th>1km 高风险占比</th></tr></thead><tbody></tbody></table></div></div></div></section><section class="gsec" id="g-prof"><div class="gsec-head"><span class="gsec-num">07</span><div><h2>地形剖面分析</h2><p class="gdesc">沿东西方向（固定纬度）切一条断面，同时画出<b>地形高程</b>与<b>复合暴露度</b>。山脊与低洼之间的落差、以及暴露度在何处骤升，一眼可见——这是解释"为什么水会积在这里"最直观的一张图。</p></div></div><div class="card"><div class="card-head"><h3>东西向断面 · <span id="profLabel">北纬 22.32°</span></h3><span class="tag">双轴：高程 / 暴露度</span><div class="range-row" style="margin-left:auto;width:280px"><input type="range" id="profRow" min="0" max="90" step="1" value="56"><span class="rv" id="profRowV">j=56</span></div></div><div class="chart-lg" id="profChart" style="height:360px"></div><div class="card-note"><b>怎么讲：</b>虚线是断面上的地形高程，实线是复合暴露度。可以看到暴露度的高峰几乎总是出现在高程骤降的<b>山脚与填海平地</b>——香港的城市扩张正是沿着这些地形转换带发生的。
+ </div></div></section><div class="gfoot"><b>数据与口径：</b>空间范围 113.837°E–114.444°E、22.154°N–22.561°N，500 m 规则网格，投影为香港 1980 方格网（EPSG:2326）；
+ 高程、坡度、HAND、TWI、土地覆盖、人口、社会脆弱性均取自交付包 v10.3 静态字段；
+ 复合暴露度指数为<b>透明加权合成</b>（0.26 低高程 + 0.16 低 HAND + 0.14 不透水面 + 0.12 近历史黑点 + 0.10 近低洼地 + 0.12 人口密度 + 0.10 社会脆弱性，各分项取百分位秩），
+ <b>不是模型输出，也不代表实测水浸概率</b>。空间统计（Gi*、Local Moran's I、核密度、缓冲区）均为标准方法在浏览器内现场计算。
+ </div></main>
+<script defer src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" onerror="(function(){var a=['https://unpkg.com/echarts@5.5.1/dist/echarts.min.js','vendor/echarts.min.js'],i=0;function go(){if(i>=a.length)return;var s=document.createElement('script');s.src=a[i++];s.onerror=go;document.head.appendChild(s)}go()})()"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js" onerror="(function(){var a=['https://unpkg.com/three@0.152.2/build/three.min.js','vendor/three.min.js'],i=0;function go(){if(i>=a.length)return;var s=document.createElement('script');s.src=a[i++];s.onerror=go;document.head.appendChild(s)}go()})()"></script>
+<script defer src="assets/pack.js?v=29210ca3"></script>
+<script defer src="pack-gis.1.js?v=b936802f"></script><script defer src="pack-gis.2.js?v=892ae779"></script><script defer src="pack-gis.3.js?v=724ba3a3"></script><script defer src="pack-gis.4.js?v=fcd4a18f"></script><script defer src="pack-gis.5.js?v=785faedc"></script><script defer src="pack-gis.6.js?v=e1897e5b"></script><script defer src="pack-gis.js?v=f4d09e36"></script>
+<script>
+/* ============================================================
+ * 共用工具：主题、图表、动画、灯箱
+ * ============================================================ */
+
+const PALETTE = {
+  navy: '#14395b', navyDeep: '#0f2a44', blue: '#2c6fa8', blueLight: '#4a90c2',
+  teal: '#2a9d8f', tealLight: '#4fd1c5',
+  high: '#e63946', mid: '#e89a3c', low: '#2a9d8f',
+  ink: '#2b4258', inkLight: '#5a6f83', line: '#dbe5ee',
+  bg: '#ffffff',
+};
+
+const ECHARTS_FONT = '"PingFang SC","Microsoft YaHei",system-ui,sans-serif';
+
+/* 统一图表基础配置 */
+function chartBase() {
+  return {
+    textStyle: { fontFamily: ECHARTS_FONT, color: PALETTE.ink },
+    animationDuration: 900,
+    animationEasing: 'cubicOut',
+    grid: { left: 52, right: 24, top: 46, bottom: 44, containLabel: true },
+    tooltip: {
+      backgroundColor: 'rgba(15,42,68,.95)', borderWidth: 0,
+      textStyle: { color: '#fff', fontSize: 12.5, fontFamily: ECHARTS_FONT },
+      padding: [10, 14], extraCssText: 'border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.2)',
+    },
+  };
+}
+
+/* 初始化所有图表，响应式 */
+const _charts = [];
+function initChart(el, option) {
+  if (!el) return null;
+  const c = echarts.init(el, null, { renderer: 'canvas' });
+  c.setOption({ ...chartBase(), ...option });
+  _charts.push(c);
+  return c;
+}
+window.addEventListener('resize', () => _charts.forEach(c => c.resize()));
+
+/* 滚动揭示 */
+function setupReveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(e => e.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(e => io.observe(e));
+}
+
+/* 数字滚动 */
+function animateCounter(el, target, suffix = '') {
+  const dur = 1400, start = performance.now();
+  const step = (now) => {
+    const p = Math.min((now - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const val = Math.round(target * eased);
+    el.textContent = val.toLocaleString('en-US') + (p === 1 ? suffix : '');
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function setupCounters(root = document) {
+  const els = root.querySelectorAll('[data-count]');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(e => animateCounter(e, +e.dataset.count, e.dataset.suffix || ''));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        animateCounter(en.target, +en.target.dataset.count, en.target.dataset.suffix || '');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  els.forEach(e => io.observe(e));
+}
+
+/* 灯箱 */
+function setupLightbox() {
+  const lb = document.getElementById('lightbox');
+  const img = document.getElementById('lbImg');
+  if (!lb) return;
+  document.querySelectorAll('[data-zoom]').forEach(el => {
+    el.addEventListener('click', () => { img.src = el.src; lb.classList.add('open'); });
+  });
+  const close = () => lb.classList.remove('open');
+  document.getElementById('lbClose')?.addEventListener('click', close);
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+}
+
+/* 导航高亮（只处理 # 锚点链接，页面跳转链接与带查询参数的链接不参与） */
+function setupNavHighlight() {
+  const links = document.querySelectorAll('.nav-links a');
+  if (!links.length) return;
+  const sections = [...links]
+    .map(a => (a.getAttribute('href') || '').split('?')[0])
+    .filter(h => h.startsWith('#') && h.length > 1)
+    .map(h => { try { return document.querySelector(h); } catch (e) { return null; } })
+    .filter(Boolean);
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        links.forEach(a => {
+          const h = (a.getAttribute('href') || '').split('?')[0];
+          a.classList.toggle('active', h === '#' + en.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => io.observe(s));
+}
+
+/* 通用小工具 */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function el(html) { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function pct(n) { return (n * 100).toFixed(1) + '%'; }
+
+/* 让站内页面跳转继承当前查询参数（线上分享的 sharecode 必须保留，否则 403） */
+function inheritQueryOnNav() {
+  const qs = window.location.search;
+  if (!qs) return;
+  document.querySelectorAll('a[href]').forEach(a => {
+    const href = a.getAttribute('href');
+    // 只处理本项目的页面锚点，跳过外部链接、锚点、资源
+    if (/^(index|dashboard|data-hub|gis|live)\.html(#.*)?$/.test(href)) {
+      a.setAttribute('href', href + (href.includes('?') ? '&' : '?') + qs.slice(1));
+    }
+  });
+}
+
+/* 页面通用初始化 */
+function initCommon() {
+  inheritQueryOnNav();
+  setupReveal();
+  setupCounters();
+  setupLightbox();
+  setupNavHighlight();
+}
+</script>
+<script defer src="assets/gis.js?v=2e22d169"></script>
+</body></html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>看板数据图 · 总览</title>
+<style>
+:root{--navy:#0d2b45;--ink:#22384d;--muted:#66798c;--line:#e2eaf1;--bg:#f5f8fb;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;padding:36px 40px 80px}
+header{max-width:1500px;margin:0 auto 26px}
+h1{margin:0 0 6px;font-size:26px;color:var(--navy);letter-spacing:.5px}
+.sub{color:var(--muted);font-size:13.5px}
+h2{max-width:1500px;margin:34px auto 12px;font-size:17px;color:var(--navy);border-left:4px solid #1f9d8f;padding-left:10px}
+h2 .cnt{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
+.grid{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(13,43,69,.05);transition:.2s}
+figure:hover{box-shadow:0 8px 24px rgba(13,43,69,.12);transform:translateY(-2px)}
+figure img{display:block;width:100%;height:210px;object-fit:cover;object-position:top center;background:#eef3f8;border-bottom:1px solid var(--line)}
+figcaption{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px}
+figcaption b{font-size:13.5px;color:var(--navy);line-height:1.45}
+figcaption .t{font-size:11.5px;color:#1f9d8f;font-weight:600}
+figcaption .d{font-size:11.8px;color:var(--muted);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+</style></head><body>
+<header>
+  <h1>看板数据图 · 总览</h1>
+  <div class="sub">共 92 张｜五个页面实拍（叙事 / 看板 / 实证 / 空间分析 / 实时研判）｜点击任意图片查看原图｜图4-1 / 4-2 / 4-3 未纳入</div>
+</header>
+<h2>数据看板 <span class="cnt">10 张</span></h2><div class="grid">
+<figure><a href="01_看板_模型性能雷达_多模型多维对比.png" target="_blank"><img src="01_看板_模型性能雷达_多模型多维对比.png" alt="模型性能雷达_多模型多维对比"></a><figcaption><b>模型性能雷达_多模型多维对比</b><span class="t">雷达图</span><span class="d">XGBoost 主模型 vs 5 组对照模型的 5 维性能对比（ROC-AUC / PR-AUC / 精确率 / 召回率 / 校准 Brier），可勾选</span></figcaption></figure>
+<figure><a href="02_看板_消融实验_特征组贡献拆解.png" target="_blank"><img src="02_看板_消融实验_特征组贡献拆解.png" alt="消融实验_特征组贡献拆解"></a><figcaption><b>消融实验_特征组贡献拆解</b><span class="t">分组柱状图</span><span class="d">消融实验：去掉潮位、去掉时间窗口等特征组后的 ROC-AUC 与 PR-AUC 变化</span></figcaption></figure>
+<figure><a href="03_看板_基线反超现象_ROC-AUC与PR-AUC散点.png" target="_blank"><img src="03_看板_基线反超现象_ROC-AUC与PR-AUC散点.png" alt="基线反超现象_ROC-AUC与PR-AUC散点"></a><figcaption><b>基线反超现象_ROC-AUC与PR-AUC散点</b><span class="t">散点图</span><span class="d">基线反超现象：各模型 ROC-AUC 与 PR-AUC 的错位关系，说明为何不能只看单一指标</span></figcaption></figure>
+<figure><a href="04_看板_精确率召回率权衡.png" target="_blank"><img src="04_看板_精确率召回率权衡.png" alt="精确率召回率权衡"></a><figcaption><b>精确率召回率权衡</b><span class="t">折线/散点</span><span class="d">精确率—召回率权衡曲线，按阈值 τ 标注各模型工作点</span></figcaption></figure>
+<figure><a href="05_看板_风险脆弱性矩阵_高风险高脆弱候选定位.png" target="_blank"><img src="05_看板_风险脆弱性矩阵_高风险高脆弱候选定位.png" alt="风险脆弱性矩阵_高风险高脆弱候选定位"></a><figcaption><b>风险脆弱性矩阵_高风险高脆弱候选定位</b><span class="t">气泡图</span><span class="d">风险—脆弱性矩阵：横轴风险评分、纵轴社会脆弱性、气泡大小为常住人口，定位前 3 名候选社区</span></figcaption></figure>
+<figure><a href="06_看板_归因流向_模型信号到业务行动.png" target="_blank"><img src="06_看板_归因流向_模型信号到业务行动.png" alt="归因流向_模型信号到业务行动"></a><figcaption><b>归因流向_模型信号到业务行动</b><span class="t">桑基图</span><span class="d">归因流向：SHAP 模型信号 → 治理解释 → 业务行动的三级映射（注明统计关联非因果）</span></figcaption></figure>
+<figure><a href="07_看板_跨部门协同网络.png" target="_blank"><img src="07_看板_跨部门协同网络.png" alt="跨部门协同网络"></a><figcaption><b>跨部门协同网络</b><span class="t">网络图</span><span class="d">跨部门协同网络：天文台、渠务署、民政事务处、社福机构在预警链条中的角色与信息流</span></figcaption></figure>
+<figure><a href="08_看板_闭环治理链条.png" target="_blank"><img src="08_看板_闭环治理链条.png" alt="闭环治理链条"></a><figcaption><b>闭环治理链条</b><span class="t">流程图</span><span class="d">闭环治理链条：监测—预警—响应—复盘—校准的闭环环节</span></figcaption></figure>
+<figure><a href="09_看板_完整性能指标表.png" target="_blank"><img src="09_看板_完整性能指标表.png" alt="完整性能指标表"></a><figcaption><b>完整性能指标表</b><span class="t">表格</span><span class="d">完整性能指标表：6 个模型的 ROC-AUC、PR-AUC、Brier、精确率、召回率、F1</span></figcaption></figure>
+<figure><a href="10_看板_候选核查清单表.png" target="_blank"><img src="10_看板_候选核查清单表.png" alt="候选核查清单表"></a><figcaption><b>候选核查清单表</b><span class="t">表格</span><span class="d">候选核查清单：6 个高风险高脆弱统计小区及核查要点，可搜索筛选</span></figcaption></figure>
+</div>
+<h2>数据实证 <span class="cnt">25 张</span></h2><div class="grid">
+<figure><a href="11_实证_数据净化前后对比_v10污染版与v10.3修正版.png" target="_blank"><img src="11_实证_数据净化前后对比_v10污染版与v10.3修正版.png" alt="数据净化前后对比_v10污染版与v10.3修正版"></a><figcaption><b>数据净化前后对比_v10污染版与v10.3修正版</b><span class="t">对比柱状图</span><span class="d">数据净化前后对比：v10.0 污染版 vs v10.3 审计修正版的样本量、事件日、正例率（35.7%→6.77%）</span></figcaption></figure>
+<figure><a href="12_实证_暴雨警告记录构成.png" target="_blank"><img src="12_实证_暴雨警告记录构成.png" alt="暴雨警告记录构成"></a><figcaption><b>暴雨警告记录构成</b><span class="t">环形/柱状图</span><span class="d">暴雨警告记录构成：红雨、黑雨、无红黑的记录占比</span></figcaption></figure>
+<figure><a href="13_实证_逐年红黑雨事件日_主表实算.png" target="_blank"><img src="13_实证_逐年红黑雨事件日_主表实算.png" alt="逐年红黑雨事件日_主表实算"></a><figcaption><b>逐年红黑雨事件日_主表实算</b><span class="t">堆叠柱状图</span><span class="d">逐年红/黑雨事件日：2018—2026 年共 42 红 + 14 黑 = 56 个事件日（主表实算）</span></figcaption></figure>
+<figure><a href="14_实证_事件日逐月分布_主表实算.png" target="_blank"><img src="14_实证_事件日逐月分布_主表实算.png" alt="事件日逐月分布_主表实算"></a><figcaption><b>事件日逐月分布_主表实算</b><span class="t">柱状图</span><span class="d">事件日逐月分布：一年内各月发生事件日的次数与季节集中度</span></figcaption></figure>
+<figure><a href="15_实证_样本角色构成.png" target="_blank"><img src="15_实证_样本角色构成.png" alt="样本角色构成"></a><figcaption><b>样本角色构成</b><span class="t">饼/环形图</span><span class="d">样本角色构成：事件日网格、非事件日网格、黄金标注等角色占比</span></figcaption></figure>
+<figure><a href="16_实证_训练测试划分与正例率.png" target="_blank"><img src="16_实证_训练测试划分与正例率.png" alt="训练测试划分与正例率"></a><figcaption><b>训练测试划分与正例率</b><span class="t">堆叠柱状图</span><span class="d">训练/测试划分与正例率：时间外推切分后 train 4.9% / test 8.5%</span></figcaption></figure>
+<figure><a href="17_实证_槽级正例与峰值槽分布_主表实算.png" target="_blank"><img src="17_实证_槽级正例与峰值槽分布_主表实算.png" alt="槽级正例与峰值槽分布_主表实算"></a><figcaption><b>槽级正例与峰值槽分布_主表实算</b><span class="t">柱状图</span><span class="d">槽级正例与峰值槽分布：2 小时时间槽内正例数量与峰值槽（主表实算）</span></figcaption></figure>
+<figure><a href="18_实证_槽级暴雨警告等级分布.png" target="_blank"><img src="18_实证_槽级暴雨警告等级分布.png" alt="槽级暴雨警告等级分布"></a><figcaption><b>槽级暴雨警告等级分布</b><span class="t">堆叠柱状图</span><span class="d">槽级暴雨警告等级分布：各时间槽对应的警告等级构成</span></figcaption></figure>
+<figure><a href="19_实证_槽级归因置信度构成.png" target="_blank"><img src="19_实证_槽级归因置信度构成.png" alt="槽级归因置信度构成"></a><figcaption><b>槽级归因置信度构成</b><span class="t">柱状图</span><span class="d">槽级归因置信度构成：高/中/低置信度的槽位比例</span></figcaption></figure>
+<figure><a href="20_实证_事件日与非事件日降雨分位数对比.png" target="_blank"><img src="20_实证_事件日与非事件日降雨分位数对比.png" alt="事件日与非事件日降雨分位数对比"></a><figcaption><b>事件日与非事件日降雨分位数对比</b><span class="t">箱线/柱状图</span><span class="d">事件日 vs 非事件日降雨分位数对比：两类的雨量分布差异（主表实算）</span></figcaption></figure>
+<figure><a href="21_实证_500m网格高程分布_实算.png" target="_blank"><img src="21_实证_500m网格高程分布_实算.png" alt="500m网格高程分布_实算"></a><figcaption><b>500m网格高程分布_实算</b><span class="t">柱状图</span><span class="d">500m 网格高程分布：5,517 个含陆格高程分档，中位 47.3m、最高 887.6m（主表实算）</span></figcaption></figure>
+<figure><a href="22_实证_土地覆盖构成.png" target="_blank"><img src="22_实证_土地覆盖构成.png" alt="土地覆盖构成"></a><figcaption><b>土地覆盖构成</b><span class="t">堆叠条/饼图</span><span class="d">土地覆盖构成：ESA 分类下建成区、水体、植被等占比</span></figcaption></figure>
+<figure><a href="23_实证_A类易淹格触发条件.png" target="_blank"><img src="23_实证_A类易淹格触发条件.png" alt="A类易淹格触发条件"></a><figcaption><b>A类易淹格触发条件</b><span class="t">柱状图</span><span class="d">A 类易淹格触发条件：满足低洼/近水体/高不透水面等条件的网格数量拆解</span></figcaption></figure>
+<figure><a href="24_实证_社会脆弱性指数SVI分布.png" target="_blank"><img src="24_实证_社会脆弱性指数SVI分布.png" alt="社会脆弱性指数SVI分布"></a><figcaption><b>社会脆弱性指数SVI分布</b><span class="t">直方图</span><span class="d">社会脆弱性指数（SVI）分布：全港统计小区的脆弱性分位与阈值线</span></figcaption></figure>
+<figure><a href="25_实证_各区槽级正例率排名_主表实算.png" target="_blank"><img src="25_实证_各区槽级正例率排名_主表实算.png" alt="各区槽级正例率排名_主表实算"></a><figcaption><b>各区槽级正例率排名_主表实算</b><span class="t">条形图</span><span class="d">各区槽级正例率排名：18 区按正例率排序（主表实算）</span></figcaption></figure>
+<figure><a href="26_实证_11个潮位站调和预报精度质控.png" target="_blank"><img src="26_实证_11个潮位站调和预报精度质控.png" alt="11个潮位站调和预报精度质控"></a><figcaption><b>11个潮位站调和预报精度质控</b><span class="t">散点/柱状图</span><span class="d">11 个潮位站调和预报精度：预报值与实测值的偏差质控</span></figcaption></figure>
+<figure><a href="27_实证_天文潮位分布_主表实算.png" target="_blank"><img src="27_实证_天文潮位分布_主表实算.png" alt="天文潮位分布_主表实算"></a><figcaption><b>天文潮位分布_主表实算</b><span class="t">直方图</span><span class="d">天文潮位分布：事件日槽位的潮位高度分布（主表实算）</span></figcaption></figure>
+<figure><a href="28_实证_可核证黄金事件时间线.png" target="_blank"><img src="28_实证_可核证黄金事件时间线.png" alt="可核证黄金事件时间线"></a><figcaption><b>可核证黄金事件时间线</b><span class="t">时间线图</span><span class="d">可核证黄金事件时间线：6 起重大水浸事件（含 2023-09-08 黑色暴雨 16.6 小时）</span></figcaption></figure>
+<figure><a href="29_实证_抽样偏差_全网格与每日35格对比.png" target="_blank"><img src="29_实证_抽样偏差_全网格与每日35格对比.png" alt="抽样偏差_全网格与每日35格对比"></a><figcaption><b>抽样偏差_全网格与每日35格对比</b><span class="t">对比图</span><span class="d">抽样偏差：全网格 vs 每日 35 格的抽样差异，说明训练样本的代表性边界</span></figcaption></figure>
+<figure><a href="30_实证_特征缺失率.png" target="_blank"><img src="30_实证_特征缺失率.png" alt="特征缺失率"></a><figcaption><b>特征缺失率</b><span class="t">条形图</span><span class="d">特征缺失率：各输入特征的缺失比例，识别数据薄弱环节</span></figcaption></figure>
+<figure><a href="31_实证_非事件日全网格诊断_ERA5与POWER雨量对比.png" target="_blank"><img src="31_实证_非事件日全网格诊断_ERA5与POWER雨量对比.png" alt="非事件日全网格诊断_ERA5与POWER雨量对比"></a><figcaption><b>非事件日全网格诊断_ERA5与POWER雨量对比</b><span class="t">对比折线</span><span class="d">非事件日全网格诊断：ERA5 与 POWER 两套雨量源的逐槽对比，用于识别时间错位</span></figcaption></figure>
+<figure><a href="32_实证_官方外部锚点核验表.png" target="_blank"><img src="32_实证_官方外部锚点核验表.png" alt="官方外部锚点核验表"></a><figcaption><b>官方外部锚点核验表</b><span class="t">表格</span><span class="d">官方外部锚点核验表：与天文台、渠务署公开记录的对账结果</span></figcaption></figure>
+<figure><a href="33_实证_黄金事件台账表.png" target="_blank"><img src="33_实证_黄金事件台账表.png" alt="黄金事件台账表"></a><figcaption><b>黄金事件台账表</b><span class="t">表格</span><span class="d">黄金事件台账：6 起事件的日期、警告、地点数、网格数、报告宗数</span></figcaption></figure>
+<figure><a href="34_实证_黄金地点明细表.png" target="_blank"><img src="34_实证_黄金地点明细表.png" alt="黄金地点明细表"></a><figcaption><b>黄金地点明细表</b><span class="t">表格</span><span class="d">黄金地点明细表：按事件逐条列出地点、匹配网格、最近距离</span></figcaption></figure>
+<figure><a href="35_实证_必须随数据声明的五项局限.png" target="_blank"><img src="35_实证_必须随数据声明的五项局限.png" alt="必须随数据声明的五项局限"></a><figcaption><b>必须随数据声明的五项局限</b><span class="t">表格</span><span class="d">必须随数据声明的五项局限：口径、精度、因果性等使用边界</span></figcaption></figure>
+</div>
+<h2>叙事页 <span class="cnt">7 张</span></h2><div class="grid">
+<figure><a href="36_叙事_年雨量与暴雨预警趋势.png" target="_blank"><img src="36_叙事_年雨量与暴雨预警趋势.png" alt="年雨量与暴雨预警趋势"></a><figcaption><b>年雨量与暴雨预警趋势</b><span class="t">柱状+折线</span><span class="d">年雨量与暴雨警告趋势：渐变年雨量柱 + 红/黑警告面积曲线 + 数值标签，每图下附&quot;作用/为什么做&quot;小结（2026 仅至 6 月底）</span></figcaption></figure>
+<figure><a href="37_叙事_模型性能_时间外推测试集.png" target="_blank"><img src="37_叙事_模型性能_时间外推测试集.png" alt="模型性能_时间外推测试集"></a><figcaption><b>模型性能_时间外推测试集</b><span class="t">条形+散点</span><span class="d">模型性能（时间外推测试集）：条形=ROC-AUC 排序能力、菱形=PR-AUC 稀疏命中能力，灰/红双基线虚线；下方附&quot;作用/为什么做&quot;小结</span></figcaption></figure>
+<figure><a href="38_叙事_模型性能指标表.png" target="_blank"><img src="38_叙事_模型性能指标表.png" alt="模型性能指标表"></a><figcaption><b>模型性能指标表</b><span class="t">表格</span><span class="d">模型性能指标表：完整指标明细</span></figcaption></figure>
+<figure><a href="39_叙事_评分高不等于受影响人口多.png" target="_blank"><img src="39_叙事_评分高不等于受影响人口多.png" alt="评分高不等于受影响人口多"></a><figcaption><b>评分高不等于受影响人口多</b><span class="t">横向条形</span><span class="d">评分高 ≠ 受影响人口多：横向条形 + 全港小区均值（≈3.5 万）橙色虚线，红色=高社会脆弱性；下方附小结</span></figcaption></figure>
+<figure><a href="40_叙事_高风险高脆弱统计小区候选核查清单表.png" target="_blank"><img src="40_叙事_高风险高脆弱统计小区候选核查清单表.png" alt="高风险高脆弱统计小区候选核查清单表"></a><figcaption><b>高风险高脆弱统计小区候选核查清单表</b><span class="t">表格</span><span class="d">高风险—高脆弱统计小区候选核查清单（全 6 个），双阈值筛选口径</span></figcaption></figure>
+<figure><a href="41_叙事_历史水浸报道地点候选核查清单表.png" target="_blank"><img src="41_叙事_历史水浸报道地点候选核查清单表.png" alt="历史水浸报道地点候选核查清单表"></a><figcaption><b>历史水浸报道地点候选核查清单表</b><span class="t">表格</span><span class="d">历史水浸事件报道地点候选核查清单（节选 3 个），用于实地复核</span></figcaption></figure>
+<figure><a href="42_叙事_数据来源与用途表.png" target="_blank"><img src="42_叙事_数据来源与用途表.png" alt="数据来源与用途表"></a><figcaption><b>数据来源与用途表</b><span class="t">表格</span><span class="d">数据来源与用途表：各数据源的来源、分辨率与使用方式</span></figcaption></figure>
+</div>
+<h2>空间分析 <span class="cnt">29 张</span></h2><div class="grid">
+<figure><a href="53_GIS_三维地形-高程着色-斜视全貌.png" target="_blank"><img src="53_GIS_三维地形-高程着色-斜视全貌.png" alt="三维地形-高程着色-斜视全貌"></a><figcaption><b>三维地形-高程着色-斜视全貌</b><span class="t">三维地形</span><span class="d">5,517 个网格 DEM 曲面 + 右侧着色/夸张/视角面板；垂直夸张 16×，9 个着色字段可切换</span></figcaption></figure>
+<figure><a href="54_GIS_三维地形-高程着色-俯视全港.png" target="_blank"><img src="54_GIS_三维地形-高程着色-俯视全港.png" alt="三维地形-高程着色-俯视全港"></a><figcaption><b>三维地形-高程着色-俯视全港</b><span class="t">三维地形</span><span class="d">正射俯视：山脊线与可开发平地（海拔 20 m 以下）的空间关系一目了然</span></figcaption></figure>
+<figure><a href="55_GIS_三维地形-复合暴露度-斜视.png" target="_blank"><img src="55_GIS_三维地形-复合暴露度-斜视.png" alt="三维地形-复合暴露度-斜视"></a><figcaption><b>三维地形-复合暴露度-斜视</b><span class="t">三维地形</span><span class="d">复合暴露度着色（斜视）：红色=高暴露，集中在低洼平地与填海区；白色山体=低暴露</span></figcaption></figure>
+<figure><a href="56_GIS_三维地形-复合暴露度-俯视.png" target="_blank"><img src="56_GIS_三维地形-复合暴露度-俯视.png" alt="三维地形-复合暴露度-俯视"></a><figcaption><b>三维地形-复合暴露度-俯视</b><span class="t">三维地形</span><span class="d">复合暴露度俯视：高暴露带沿深圳河边界、九龙半岛与港岛北岸连片分布</span></figcaption></figure>
+<figure><a href="57_GIS_三维地形-复合暴露度-维港视角.png" target="_blank"><img src="57_GIS_三维地形-复合暴露度-维港视角.png" alt="三维地形-复合暴露度-维港视角"></a><figcaption><b>三维地形-复合暴露度-维港视角</b><span class="t">三维地形</span><span class="d">维港视角近景：海拔越高越白（低暴露），山脚平地最红——风险与人口的共同落点</span></figcaption></figure>
+<figure><a href="58_GIS_三维地形-垂直夸张8倍-真实比例.png" target="_blank"><img src="58_GIS_三维地形-垂直夸张8倍-真实比例.png" alt="三维地形-垂直夸张8倍-真实比例"></a><figcaption><b>三维地形-垂直夸张8倍-真实比例</b><span class="t">三维地形</span><span class="d">垂直夸张从 16× 调到 8×，山势更接近真实比例，说明夸张倍数只是可读性手段</span></figcaption></figure>
+<figure><a href="59_GIS_二维图层-复合暴露度-黄金事件点.png" target="_blank"><img src="59_GIS_二维图层-复合暴露度-黄金事件点.png" alt="二维图层-复合暴露度-黄金事件点"></a><figcaption><b>二维图层-复合暴露度-黄金事件点</b><span class="t">二维图层</span><span class="d">山体阴影晕渲底图 + 500 m 网格专题层，叠加 29 个黄金事件点；图例 0.18–0.81</span></figcaption></figure>
+<figure><a href="60_GIS_二维图层-高程与山体阴影.png" target="_blank"><img src="60_GIS_二维图层-高程与山体阴影.png" alt="二维图层-高程与山体阴影"></a><figcaption><b>二维图层-高程与山体阴影</b><span class="t">二维图层</span><span class="d">高程图层：山地占绝大部分，平地集中在北侧边界与沿海狭长带</span></figcaption></figure>
+<figure><a href="61_GIS_二维图层-HAND相对高程.png" target="_blank"><img src="61_GIS_二维图层-HAND相对高程.png" alt="二维图层-HAND相对高程"></a><figcaption><b>二维图层-HAND相对高程</b><span class="t">二维图层</span><span class="d">HAND（距最近水系高差）：数值越低越容易汇水，是水浸的关键地形指标</span></figcaption></figure>
+<figure><a href="62_GIS_二维图层-历史受淹命中.png" target="_blank"><img src="62_GIS_二维图层-历史受淹命中.png" alt="二维图层-历史受淹命中"></a><figcaption><b>二维图层-历史受淹命中</b><span class="t">二维图层</span><span class="d">历史受淹命中（弱监督标签 0/1）：1,339 个网格命中，占全部网格 24.3%</span></figcaption></figure>
+<figure><a href="63_GIS_二维图层-人口密度.png" target="_blank"><img src="63_GIS_二维图层-人口密度.png" alt="二维图层-人口密度"></a><figcaption><b>二维图层-人口密度</b><span class="t">二维图层</span><span class="d">WorldPop 网格人口密度，深红为高密度市区，与高暴露区高度重叠</span></figcaption></figure>
+<figure><a href="64_GIS_二维图层-社会脆弱性.png" target="_blank"><img src="64_GIS_二维图层-社会脆弱性.png" alt="二维图层-社会脆弱性"></a><figcaption><b>二维图层-社会脆弱性</b><span class="t">二维图层</span><span class="d">社会脆弱性 SVI 综合指数：老年、低收入、信息可及性等维度的合成</span></figcaption></figure>
+<figure><a href="65_GIS_二维图层-不透水面比例.png" target="_blank"><img src="65_GIS_二维图层-不透水面比例.png" alt="二维图层-不透水面比例"></a><figcaption><b>二维图层-不透水面比例</b><span class="t">二维图层</span><span class="d">不透水面比例：建成区硬化程度，直接决定下渗能力与地表径流</span></figcaption></figure>
+<figure><a href="66_GIS_热点-Gi星-复合暴露度.png" target="_blank"><img src="66_GIS_热点-Gi星-复合暴露度.png" alt="热点-Gi星-复合暴露度"></a><figcaption><b>热点-Gi星-复合暴露度</b><span class="t">热点分析</span><span class="d">Getis-Ord Gi* 热点/冷点：1,130 个 99% 显著热点格，显著格占全港 53.3%</span></figcaption></figure>
+<figure><a href="67_GIS_热点-z值分布与显著性.png" target="_blank"><img src="67_GIS_热点-z值分布与显著性.png" alt="热点-z值分布与显著性"></a><figcaption><b>热点-z值分布与显著性</b><span class="t">直方图</span><span class="d">Gi* 的 z 值分布：±1.96（95%）与 ±2.58（99%）显著性阈值线，左右长尾即热点与冷点</span></figcaption></figure>
+<figure><a href="68_GIS_热点-Gi星-历史受淹命中.png" target="_blank"><img src="68_GIS_热点-Gi星-历史受淹命中.png" alt="热点-Gi星-历史受淹命中"></a><figcaption><b>热点-Gi星-历史受淹命中</b><span class="t">热点分析</span><span class="d">同一方法用于历史受淹命中：热点更碎片化（显著格 16.4%），标签本身是点状记录</span></figcaption></figure>
+<figure><a href="69_GIS_热点-Gi星-人口密度.png" target="_blank"><img src="69_GIS_热点-Gi星-人口密度.png" alt="热点-Gi星-人口密度"></a><figcaption><b>热点-Gi星-人口密度</b><span class="t">热点分析</span><span class="d">人口密度热点：集中在少数成片市区（10.9% 显著）——人口与风险不是同一张图</span></figcaption></figure>
+<figure><a href="70_GIS_自相关-LISA聚类-复合暴露度.png" target="_blank"><img src="70_GIS_自相关-LISA聚类-复合暴露度.png" alt="自相关-LISA聚类-复合暴露度"></a><figcaption><b>自相关-LISA聚类-复合暴露度</b><span class="t">LISA 聚类</span><span class="d">Local Moran&#x27;s I（99 次条件置换检验，p≤0.05）：高—高 / 低—低 / 高—低 / 低—高四类聚类</span></figcaption></figure>
+<figure><a href="71_GIS_自相关-Moran散点图.png" target="_blank"><img src="71_GIS_自相关-Moran散点图.png" alt="自相关-Moran散点图"></a><figcaption><b>自相关-Moran散点图</b><span class="t">散点图</span><span class="d">Moran 散点图：全局 I = 0.8713（随机期望 −0.0002），四象限分布与拟合线</span></figcaption></figure>
+<figure><a href="72_GIS_自相关-LISA聚类-历史受淹命中.png" target="_blank"><img src="72_GIS_自相关-LISA聚类-历史受淹命中.png" alt="自相关-LISA聚类-历史受淹命中"></a><figcaption><b>自相关-LISA聚类-历史受淹命中</b><span class="t">LISA 聚类</span><span class="d">LISA 用于历史受淹命中：聚类更零碎，反映记录点本身的空间离散性</span></figcaption></figure>
+<figure><a href="73_GIS_核密度-全部黄金事件-带宽1.2km.png" target="_blank"><img src="73_GIS_核密度-全部黄金事件-带宽1.2km.png" alt="核密度-全部黄金事件-带宽1.2km"></a><figcaption><b>核密度-全部黄金事件-带宽1.2km</b><span class="t">核密度</span><span class="d">29 处黄金记录点高斯核密度（带宽 1.2 km），右侧为带宽/日期筛选/热点前三面板</span></figcaption></figure>
+<figure><a href="74_GIS_核密度-2018山竹单事件.png" target="_blank"><img src="74_GIS_核密度-2018山竹单事件.png" alt="核密度-2018山竹单事件"></a><figcaption><b>核密度-2018山竹单事件</b><span class="t">核密度</span><span class="d">仅 2018 山竹 19 处记录点：热区集中在杏花邨—鲤鱼门一带</span></figcaption></figure>
+<figure><a href="75_GIS_核密度-2023黑雨单事件.png" target="_blank"><img src="75_GIS_核密度-2023黑雨单事件.png" alt="核密度-2023黑雨单事件"></a><figcaption><b>核密度-2023黑雨单事件</b><span class="t">核密度</span><span class="d">仅 2023-09-08 黑雨 10 处记录点：热区转为港岛东与九龙东</span></figcaption></figure>
+<figure><a href="76_GIS_核密度-带宽600m细尺度.png" target="_blank"><img src="76_GIS_核密度-带宽600m细尺度.png" alt="核密度-带宽600m细尺度"></a><figcaption><b>核密度-带宽600m细尺度</b><span class="t">核密度</span><span class="d">带宽收窄到 600 m：看到的是“点”而不是“片区”，说明尺度选择直接改变结论</span></figcaption></figure>
+<figure><a href="77_GIS_核密度-带宽2.5km-平滑尺度.png" target="_blank"><img src="77_GIS_核密度-带宽2.5km-平滑尺度.png" alt="核密度-带宽2.5km-平滑尺度"></a><figcaption><b>核密度-带宽2.5km-平滑尺度</b><span class="t">核密度</span><span class="d">带宽放宽到 2.5 km：热区连成大片区，与 600 m 版本对照阅读</span></figcaption></figure>
+<figure><a href="78_GIS_缓冲区-平均暴露度排序.png" target="_blank"><img src="78_GIS_缓冲区-平均暴露度排序.png" alt="缓冲区-平均暴露度排序"></a><figcaption><b>缓冲区-平均暴露度排序</b><span class="t">条形图</span><span class="d">29 个事件点 500 m / 1 km 缓冲区平均暴露度排序，大埔 Tai Po 以 0.862 最高</span></figcaption></figure>
+<figure><a href="79_GIS_缓冲区-统计明细表.png" target="_blank"><img src="79_GIS_缓冲区-统计明细表.png" alt="缓冲区-统计明细表"></a><figcaption><b>缓冲区-统计明细表</b><span class="t">表格</span><span class="d">缓冲统计明细：500m 格数、500m 均暴露、1km 均暴露、1km 高风险占比（29 行全表）</span></figcaption></figure>
+<figure><a href="80_GIS_剖面-东西向断面-北纬22.41.png" target="_blank"><img src="80_GIS_剖面-东西向断面-北纬22.41.png" alt="剖面-东西向断面-北纬22.41"></a><figcaption><b>剖面-东西向断面-北纬22.41</b><span class="t">剖面图</span><span class="d">东西向断面（北纬 22.41°）：虚线为地形高程，实线为复合暴露度，暴露高峰出现在山脚与填海平地</span></figcaption></figure>
+<figure><a href="81_GIS_剖面-东西向断面-北纬22.32.png" target="_blank"><img src="81_GIS_剖面-东西向断面-北纬22.32.png" alt="剖面-东西向断面-北纬22.32"></a><figcaption><b>剖面-东西向断面-北纬22.32</b><span class="t">剖面图</span><span class="d">另一纬度断面（北纬 22.32°）：同一规律的再次验证，用于答辩时交叉举证</span></figcaption></figure>
+</div>
+<h2>实时研判 <span class="cnt">6 张</span></h2><div class="grid">
+<figure><a href="87_实时研判_首屏总览.png" target="_blank"><img src="87_实时研判_首屏总览.png" alt="首屏总览"></a><figcaption><b>首屏总览</b><span class="t">整页</span><span class="d">实时研判首屏：返回按钮 + 4 个 API/底图徽章 + 实时状态条（观测时间/刷新时间/警告信号）+ 5 项实时 KPI</span></figcaption></figure>
+<figure><a href="88_实时研判_现在_18区雨量与风险场.png" target="_blank"><img src="88_实时研判_现在_18区雨量与风险场.png" alt="现在_18区雨量与风险场"></a><figcaption><b>现在_18区雨量与风险场</b><span class="t">整页</span><span class="d">现在·全港实时雨量与风险场：天文台 18 区分区雨量地图 + 分区雨量排行 + 当前风险汇总</span></figcaption></figure>
+<figure><a href="89_实时研判_未来两小时_情景推演.png" target="_blank"><img src="89_实时研判_未来两小时_情景推演.png" alt="未来两小时_情景推演"></a><figcaption><b>未来两小时_情景推演</b><span class="t">整页</span><span class="d">未来两小时·情景推演：给定未来两小时雨量与潮位重算的相对风险场 + 主要影响区域列表</span></figcaption></figure>
+<figure><a href="90_实时研判_雨量风险响应曲线.png" target="_blank"><img src="90_实时研判_雨量风险响应曲线.png" alt="雨量风险响应曲线"></a><figcaption><b>雨量风险响应曲线</b><span class="t">整页</span><span class="d">雨量→风险响应曲线：网格雨量与相对风险的响应关系，可播放 2023 黑雨实测回放</span></figcaption></figure>
+<figure><a href="91_实时研判_过去现在未来时间链.png" target="_blank"><img src="91_实时研判_过去现在未来时间链.png" alt="过去现在未来时间链"></a><figcaption><b>过去现在未来时间链</b><span class="t">整页</span><span class="d">过去→现在→未来时间链：三件事串在同一条时间轴上的可视化</span></figcaption></figure>
+<figure><a href="92_实时研判_能力与边界.png" target="_blank"><img src="92_实时研判_能力与边界.png" alt="能力与边界"></a><figcaption><b>能力与边界</b><span class="t">整页</span><span class="d">能力与边界：实时研判已经能做到什么、还差什么，含相对风险排序的声明</span></figcaption></figure>
+</div>
+<h2>页面截图 <span class="cnt">15 张</span></h2><div class="grid">
+<figure><a href="43_页面_叙事页_首屏.png" target="_blank"><img src="43_页面_叙事页_首屏.png" alt="叙事页_首屏"></a><figcaption><b>叙事页_首屏</b><span class="t">整页</span><span class="d">叙事页首屏：标题、副标题与三个入口按钮</span></figcaption></figure>
+<figure><a href="44_页面_数据看板_首屏.png" target="_blank"><img src="44_页面_数据看板_首屏.png" alt="数据看板_首屏"></a><figcaption><b>数据看板_首屏</b><span class="t">整页</span><span class="d">数据看板首屏：KPI 指标条与模型性能雷达</span></figcaption></figure>
+<figure><a href="45_页面_数据实证中心_首屏.png" target="_blank"><img src="45_页面_数据实证中心_首屏.png" alt="数据实证中心_首屏"></a><figcaption><b>数据实证中心_首屏</b><span class="t">整页</span><span class="d">数据实证中心首屏：数据规模 KPI 与 53 项审计卡片</span></figcaption></figure>
+<figure><a href="46_页面_叙事页_研究背景.png" target="_blank"><img src="46_页面_叙事页_研究背景.png" alt="叙事页_研究背景"></a><figcaption><b>叙事页_研究背景</b><span class="t">整页</span><span class="d">叙事页·研究背景：复合水浸问题与治理缺口</span></figcaption></figure>
+<figure><a href="47_页面_叙事页_历史格局与模型结果.png" target="_blank"><img src="47_页面_叙事页_历史格局与模型结果.png" alt="叙事页_历史格局与模型结果"></a><figcaption><b>叙事页_历史格局与模型结果</b><span class="t">整页</span><span class="d">叙事页·历史格局与模型结果：GIS 图与性能结论</span></figcaption></figure>
+<figure><a href="48_页面_叙事页_风险清单.png" target="_blank"><img src="48_页面_叙事页_风险清单.png" alt="叙事页_风险清单"></a><figcaption><b>叙事页_风险清单</b><span class="t">整页</span><span class="d">叙事页·风险清单：高风险高脆弱社区候选与黑点核查</span></figcaption></figure>
+<figure><a href="49_页面_叙事页_治理边界.png" target="_blank"><img src="49_页面_叙事页_治理边界.png" alt="叙事页_治理边界"></a><figcaption><b>叙事页_治理边界</b><span class="t">整页</span><span class="d">叙事页·治理边界：算法只作决策参考的边界论证</span></figcaption></figure>
+<figure><a href="50_页面_数据看板_三级预警与部门协同.png" target="_blank"><img src="50_页面_数据看板_三级预警与部门协同.png" alt="数据看板_三级预警与部门协同"></a><figcaption><b>数据看板_三级预警与部门协同</b><span class="t">整页</span><span class="d">数据看板·三级预警与部门协同：预警规则切换与协同网络</span></figcaption></figure>
+<figure><a href="51_页面_数据实证中心_时间布局.png" target="_blank"><img src="51_页面_数据实证中心_时间布局.png" alt="数据实证中心_时间布局"></a><figcaption><b>数据实证中心_时间布局</b><span class="t">整页</span><span class="d">数据实证中心·时间布局：逐年/逐月事件日与标签机制</span></figcaption></figure>
+<figure><a href="52_页面_数据实证中心_质询与边界.png" target="_blank"><img src="52_页面_数据实证中心_质询与边界.png" alt="数据实证中心_质询与边界"></a><figcaption><b>数据实证中心_质询与边界</b><span class="t">整页</span><span class="d">数据实证中心·质询与边界：抽样偏差、缺测、时间错位等局限</span></figcaption></figure>
+<figure><a href="82_页面_空间分析中心-首屏.png" target="_blank"><img src="82_页面_空间分析中心-首屏.png" alt="空间分析中心-首屏"></a><figcaption><b>空间分析中心-首屏</b><span class="t">整页</span><span class="d">空间分析中心首屏：标题、5 个 KPI（5,517 网格 / 887 m / 1,339 命中 / 29 事件点 / 8 邻域）</span></figcaption></figure>
+<figure><a href="83_页面_空间分析中心-三维地形沙盘.png" target="_blank"><img src="83_页面_空间分析中心-三维地形沙盘.png" alt="空间分析中心-三维地形沙盘"></a><figcaption><b>空间分析中心-三维地形沙盘</b><span class="t">整页</span><span class="d">三维地形沙盘整节：地形与右侧控制面板同屏，含读图说明</span></figcaption></figure>
+<figure><a href="84_页面_空间分析中心-二维图层地图.png" target="_blank"><img src="84_页面_空间分析中心-二维图层地图.png" alt="空间分析中心-二维图层地图"></a><figcaption><b>空间分析中心-二维图层地图</b><span class="t">整页</span><span class="d">二维图层地图整节：地图 + 图层面板 + 图层统计（中位数/均值/P10/P90）</span></figcaption></figure>
+<figure><a href="85_页面_空间分析中心-热点与自相关.png" target="_blank"><img src="85_页面_空间分析中心-热点与自相关.png" alt="空间分析中心-热点与自相关"></a><figcaption><b>空间分析中心-热点与自相关</b><span class="t">整页</span><span class="d">热点分析与空间自相关：Gi* 热点图、z 值分布、统计卡片与解释条</span></figcaption></figure>
+<figure><a href="86_页面_空间分析中心-核密度缓冲区与剖面.png" target="_blank"><img src="86_页面_空间分析中心-核密度缓冲区与剖面.png" alt="空间分析中心-核密度缓冲区与剖面"></a><figcaption><b>空间分析中心-核密度缓冲区与剖面</b><span class="t">整页</span><span class="d">核密度与缓冲区：核密度地图、参数面板、读图提醒与缓冲区图表入口</span></figcaption></figure>
+</div>
+</body></html>

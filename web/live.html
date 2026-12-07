@@ -1,0 +1,641 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>实时研判 · 香港社区雨潮复合水浸风险</title>
+<style>
+/* ============================================================
+ * 设计系统 · 香港社区雨潮复合水浸风险研究
+ * 深海蓝主色 + 青绿强调 + 朱红风险 · 浅色背景投屏友好
+ * ============================================================ */
+
+:root {
+  /* 主色 */
+  --navy-900: #0a1f33;
+  --navy-800: #0f2a44;
+  --navy-700: #14395b;
+  --navy-600: #1a4a75;
+  --blue-500: #2c6fa8;
+  --blue-400: #4a90c2;
+  --blue-100: #e3eef7;
+  --blue-50:  #f1f7fc;
+
+  /* 强调色 */
+  --teal-600: #1f8a80;
+  --teal-500: #2a9d8f;
+  --teal-100: #e0f2ef;
+
+  /* 风险色 */
+  --risk-high: #e63946;
+  --risk-high-bg: #fdeaec;
+  --risk-mid: #e89a3c;
+  --risk-mid-bg: #fdf1e0;
+  --risk-low: #2a9d8f;
+  --risk-low-bg: #e3f3f0;
+
+  /* 中性 */
+  --ink-900: #10243a;
+  --ink-700: #2b4258;
+  --ink-500: #5a6f83;
+  --ink-400: #7d8fa0;
+  --ink-300: #a8b6c3;
+  --line: #dbe5ee;
+  --line-soft: #eaf0f6;
+  --paper: #ffffff;
+  --canvas: #f5f8fb;
+
+  /* 阴影 */
+  --shadow-sm: 0 2px 10px rgba(16, 36, 58, .06);
+  --shadow-md: 0 8px 30px rgba(16, 36, 58, .10);
+  --shadow-lg: 0 20px 60px rgba(16, 36, 58, .14);
+
+  /* 字体 */
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --maxw: 1240px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink-900);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+
+/* ---------- 通用容器 ---------- */
+.container { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; }
+.section { padding: 92px 0; position: relative; }
+.section-alt { background: linear-gradient(180deg, var(--blue-50), #fff); }
+
+/* ---------- 顶栏 ---------- */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 62px; display: flex; align-items: center;
+  background: rgba(255,255,255,.86);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.topbar-inner { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; width: 100%; display: flex; align-items: center; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 11px; font-weight: 700; color: var(--navy-800); font-size: 15px; white-space: nowrap; }
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 9px; flex: 0 0 auto;
+  background: linear-gradient(135deg, var(--navy-700), var(--teal-500));
+  display: grid; place-items: center; color: #fff; font-size: 15px;
+  box-shadow: 0 4px 12px rgba(42,157,143,.3);
+}
+.brand-sub { color: var(--ink-400); font-weight: 500; font-size: 12px; }
+.nav-links { display: flex; gap: 4px; margin-left: auto; }
+.nav-links a {
+  padding: 8px 14px; border-radius: 8px; color: var(--ink-500);
+  font-size: 13px; font-weight: 600; transition: .2s;
+}
+.nav-links a:hover { background: var(--blue-50); color: var(--navy-700); }
+.nav-links a.active { background: var(--navy-700); color: #fff; }
+.nav-toggle-dash {
+  background: var(--navy-700); color: #fff; padding: 9px 16px; border-radius: 9px;
+  font-size: 13px; font-weight: 700; border: none; transition: .2s; white-space: nowrap;
+}
+.nav-toggle-dash:hover { background: var(--navy-800); transform: translateY(-1px); }
+
+/* ---------- 章节标题 ---------- */
+.sec-head { margin-bottom: 44px; }
+.sec-kicker {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--teal-600); margin-bottom: 14px;
+}
+.sec-kicker::before { content: ''; width: 22px; height: 2px; background: var(--teal-500); border-radius: 2px; }
+.sec-title { font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; margin: 0 0 14px; color: var(--navy-900); }
+.sec-desc { font-size: 16px; color: var(--ink-500); max-width: 780px; margin: 0; }
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: var(--paper); border: 1px solid var(--line-soft);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+}
+.card-pad { padding: 26px 28px; }
+
+/* ---------- 徽章 ---------- */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; border-radius: 20px; font-size: 12px; font-weight: 700;
+}
+.badge-high { background: var(--risk-high-bg); color: var(--risk-high); }
+.badge-mid { background: var(--risk-mid-bg); color: #c47a1e; }
+.badge-low { background: var(--risk-low-bg); color: var(--risk-low); }
+.badge-blue { background: var(--blue-100); color: var(--navy-700); }
+
+/* ---------- 图表容器 ---------- */
+.chart { width: 100%; height: 340px; }
+.chart-sm { height: 280px; }
+.chart-lg { height: 420px; }
+
+/* ---------- 表格 ---------- */
+.tbl-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line-soft); background: #fff; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 620px; }
+table.tbl thead th {
+  background: var(--navy-800); color: #eaf2f9; text-align: left;
+  padding: 13px 16px; font-weight: 700; font-size: 12.5px; white-space: nowrap;
+}
+table.tbl tbody td { padding: 13px 16px; border-top: 1px solid var(--line-soft); color: var(--ink-700); vertical-align: top; }
+table.tbl tbody tr:hover { background: var(--blue-50); }
+table.tbl tbody tr:first-child td { border-top: none; }
+table.tbl .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+table.tbl .hl { color: var(--navy-800); font-weight: 700; }
+
+/* ---------- 滚动揭示动画 ---------- */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: .08s; }
+.reveal-d2 { transition-delay: .16s; }
+.reveal-d3 { transition-delay: .24s; }
+
+/* ---------- 数字滚动 ---------- */
+.counter { font-variant-numeric: tabular-nums; }
+
+/* ---------- 提示条 ---------- */
+.note {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 15px 18px; border-radius: var(--radius-sm);
+  background: #fff8e9; border-left: 3px solid var(--risk-mid);
+  color: #7a5a1e; font-size: 13.5px; line-height: 1.65;
+}
+.note-blue { background: var(--blue-50); border-left-color: var(--blue-500); color: var(--navy-700); }
+.note-red { background: #fdecee; border-left-color: var(--risk-high); color: #93222c; }
+.note .note-icon { flex: 0 0 auto; font-size: 15px; margin-top: 1px; }
+
+/* ---------- 页脚 ---------- */
+.footer {
+  background: var(--navy-900); color: #9fb3c6; padding: 40px 0;
+  font-size: 13px; text-align: center;
+}
+.footer strong { color: #dce8f2; }
+
+/* ---------- 灯箱 ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 300; background: rgba(6,20,34,.88);
+  display: none; align-items: center; justify-content: center; padding: 28px;
+  backdrop-filter: blur(4px);
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 100%; max-height: 88vh; border-radius: 10px; box-shadow: 0 24px 80px rgba(0,0,0,.5); }
+.lightbox-close {
+  position: absolute; top: 22px; right: 28px; width: 42px; height: 42px;
+  border-radius: 50%; border: 1px solid rgba(255,255,255,.3);
+  background: rgba(255,255,255,.1); color: #fff; font-size: 24px; line-height: 1;
+}
+.lightbox-close:hover { background: rgba(255,255,255,.22); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 860px) {
+  .container { padding: 0 20px; }
+  .section { padding: 64px 0; }
+  .nav-links { display: none; }
+  .brand-sub { display: none; }
+  .topbar-inner { padding: 0 20px; }
+}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'">
+<style>
+/* ================= 实时研判页专属样式 ================= */
+body { background: var(--canvas); }
+.wrap { max-width: 1360px; margin: 0 auto; padding: 0 32px 80px; }
+
+/* ---- 实时状态条 ---- */
+.live-strip {
+  position: sticky; top: 62px; z-index: 90;
+  background: linear-gradient(90deg, #0a1f33, #123a5a 55%, #0f3147);
+  color: #b7cde0; height: 40px; display: flex; align-items: center;
+  font-size: 12px; font-variant-numeric: tabular-nums; overflow: hidden;
+}
+.live-strip .inner {
+  max-width: 1360px; margin: 0 auto; padding: 0 32px; width: 100%;
+  display: flex; align-items: center; gap: 22px; white-space: nowrap;
+}
+.live-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #4ade80; flex: 0 0 auto;
+  box-shadow: 0 0 0 0 rgba(74,222,128,.7); animation: pulseDot 2s infinite;
+}
+@keyframes pulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(74,222,128,.7); }
+  70% { box-shadow: 0 0 0 8px rgba(74,222,128,0); }
+  100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); }
+}
+.live-strip b { color: #e8f3fb; font-weight: 700; }
+.live-strip .sep { width: 1px; height: 14px; background: rgba(255,255,255,.16); }
+.live-strip .spacer { margin-left: auto; }
+.live-strip .src { color: #7fb8a8; }
+
+/* ---- Hero ---- */
+.lv-hero { padding: 46px 0 10px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 800;
+  letter-spacing: .16em; color: var(--teal-600); background: var(--teal-100);
+  padding: 6px 12px; border-radius: 20px; text-transform: uppercase;
+}
+.lv-hero h1 {
+  font-size: clamp(30px, 4vw, 48px); line-height: 1.16; letter-spacing: -.028em;
+  margin: 18px 0 16px; font-weight: 900; color: var(--navy-900);
+}
+.lv-hero h1 em {
+  font-style: normal; background: linear-gradient(100deg, #2a9d8f, #2c6fa8);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lv-hero .lead { font-size: 15.5px; line-height: 1.85; color: var(--ink-500); max-width: 900px; margin: 0; }
+.lv-hero .lead b { color: var(--navy-700); }
+
+/* ---- 实时指标条 ---- */
+.now-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 30px; }
+.now-box {
+  background: #fff; border: 1px solid var(--line-soft); border-radius: 13px;
+  padding: 17px 18px 15px; box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+}
+.now-box::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--ac, var(--blue-400));
+}
+.now-box .k { font-size: 11.5px; font-weight: 700; color: var(--ink-400); letter-spacing: .04em; }
+.now-box .v {
+  font-size: 27px; font-weight: 800; color: var(--navy-900); line-height: 1.2;
+  font-variant-numeric: tabular-nums; margin-top: 5px; letter-spacing: -.02em;
+}
+.now-box .v small { font-size: 13px; font-weight: 600; color: var(--ink-400); margin-left: 3px; }
+.now-box .s { font-size: 11.5px; color: var(--ink-400); margin-top: 3px; }
+.live-tag {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800;
+  color: #1a7f5a; background: #e5f7ee; padding: 2px 7px; border-radius: 10px; letter-spacing: .04em;
+}
+.live-tag::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #22c55e; }
+
+/* ---- 章节 ---- */
+.lsec { padding: 64px 0 10px; }
+.lsec-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 22px; }
+.lsec-num {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 800; color: #fff;
+  background: linear-gradient(135deg, var(--navy-700), var(--teal-500));
+  width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: 0 0 auto;
+}
+.lsec-head h2 { font-size: 24px; margin: 3px 0 6px; color: var(--navy-900); letter-spacing: -.02em; }
+.lsec-head p { margin: 0; font-size: 14px; color: var(--ink-500); max-width: 820px; line-height: 1.7; }
+
+/* ---- 地图布局 ---- */
+.lv-layout { display: grid; grid-template-columns: 1fr 372px; gap: 18px; align-items: start; }
+.map-card {
+  background: #fff; border: 1px solid var(--line-soft); border-radius: var(--radius);
+  box-shadow: var(--shadow-md); overflow: hidden; position: relative;
+}
+#mapNow, #mapFc { height: 520px; width: 100%; background: #eef3f7; }
+.map-legend {
+  position: absolute; left: 14px; bottom: 14px; z-index: 500;
+  background: rgba(255,255,255,.95); border: 1px solid var(--line-soft); border-radius: 10px;
+  padding: 9px 12px; font-size: 11px; color: var(--ink-500); box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(6px);
+}
+.map-legend .bar { height: 8px; border-radius: 4px; margin: 5px 0 4px; width: 168px; }
+.map-legend .rng { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; }
+.map-corner {
+  position: absolute; right: 56px; top: 12px; z-index: 500;
+  background: rgba(10,31,51,.9); color: #d8e8f4; border-radius: 9px;
+  padding: 9px 12px; font-size: 10.5px; font-family: var(--font-mono); line-height: 1.75;
+  backdrop-filter: blur(6px); min-width: 148px;
+}
+.map-corner b { color: #6ee7d0; }
+.leaflet-control-attribution { font-size: 9.5px !important; background: rgba(255,255,255,.8) !important; }
+.leaflet-tile-pane { filter: saturate(.9) contrast(1.05); }
+.leaflet-image-layer { image-rendering: auto; }
+.base-sw {
+  display: flex; background: rgba(255,255,255,.96); border: 1px solid var(--line-soft);
+  border-radius: 8px; overflow: hidden; box-shadow: 0 1px 6px rgba(16,36,58,.18);
+}
+.base-sw button {
+  border: 0; background: transparent; padding: 5px 11px; font-size: 11.5px; font-weight: 700;
+  color: var(--ink-500); cursor: pointer; font-family: inherit;
+}
+.base-sw button.on { background: var(--navy-700); color: #fff; }
+.map-hint {
+  position: absolute; left: 50%; top: 14px; transform: translateX(-50%); z-index: 500;
+  background: rgba(10,31,51,.82); color: #d8e8f4; font-size: 11.5px; font-weight: 600;
+  padding: 6px 13px; border-radius: 8px; display: none; backdrop-filter: blur(4px);
+}
+
+/* ---- 右侧面板 ---- */
+.panel { display: flex; flex-direction: column; gap: 14px; }
+.pcard { background: #fff; border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-sm); }
+.pcard h3 { margin: 0 0 4px; font-size: 13px; font-weight: 800; color: var(--navy-800); letter-spacing: .02em; }
+.pcard .sub { font-size: 11.5px; color: var(--ink-400); margin-bottom: 12px; }
+
+/* 区雨量条 */
+.zone-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
+.zone-row { display: grid; grid-template-columns: 48px 1fr 26px; align-items: center; gap: 7px; font-size: 11.5px; }
+.zone-row .nm { color: var(--ink-500); white-space: nowrap; }
+.zone-row .track { height: 7px; background: var(--blue-50); border-radius: 4px; overflow: hidden; }
+.zone-row .fill { height: 100%; border-radius: 4px; transition: width .5s cubic-bezier(.16,1,.3,1), background .3s; }
+.zone-row .vv { text-align: right; font-family: var(--font-mono); font-weight: 700; color: var(--navy-800); font-variant-numeric: tabular-nums; font-size: 11px; }
+
+/* 推演控制 */
+.ctrl { margin-bottom: 16px; }
+.ctrl:last-child { margin-bottom: 0; }
+.ctrl-lab { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--ink-500); margin-bottom: 7px; }
+.ctrl-lab b { font-family: var(--font-mono); font-size: 17px; color: var(--navy-900); font-variant-numeric: tabular-nums; }
+input[type=range] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 5px; border-radius: 3px;
+  background: linear-gradient(90deg, #cfe3f3, #f5b06a, #e4623c); outline: none;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 19px; height: 19px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--navy-700); cursor: grab;
+  box-shadow: 0 2px 8px rgba(16,36,58,.28); transition: transform .12s;
+}
+input[type=range]::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.14); }
+.presets { display: flex; gap: 6px; margin-top: 11px; }
+.replay {
+  width: 100%; margin-top: 9px; padding: 9px 12px; border-radius: 9px;
+  border: 1px dashed #b9cfdd; background: linear-gradient(180deg,#f7fbfe,#eef6fb);
+  font-size: 12px; font-weight: 700; color: var(--navy-700); transition: .18s;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+}
+.replay:hover { border-color: var(--teal-500); background: var(--teal-100); color: var(--teal-600); }
+.replay .rp-ico { font-size: 13px; }
+.preset {
+  flex: 1; padding: 7px 0; border-radius: 8px; border: 1px solid var(--line);
+  background: #fff; font-size: 11.5px; font-weight: 700; color: var(--ink-500); transition: .16s;
+}
+.preset:hover { border-color: var(--blue-400); color: var(--navy-700); }
+.preset.on { background: var(--navy-700); border-color: var(--navy-700); color: #fff; }
+
+/* 结果数字 */
+.res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.res-box { background: var(--blue-50); border-radius: 10px; padding: 11px 13px; }
+.res-box .k { font-size: 11px; color: var(--ink-400); }
+.res-box .v { font-size: 22px; font-weight: 800; color: var(--navy-900); font-variant-numeric: tabular-nums; line-height: 1.25; }
+.res-box .v small { font-size: 11.5px; font-weight: 600; color: var(--ink-400); margin-left: 2px; }
+.res-box.hi { background: #fdecee; }
+.res-box.hi .v { color: #b3202f; }
+
+/* 高风险社区 */
+.town-list { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.town-row { display: flex; align-items: center; gap: 9px; font-size: 12.5px; }
+.town-row .rk {
+  width: 19px; height: 19px; border-radius: 6px; background: var(--navy-700); color: #fff;
+  display: grid; place-items: center; font-size: 10.5px; font-weight: 800; flex: 0 0 auto;
+}
+.town-row .nm { color: var(--ink-700); font-weight: 600; flex: 1; }
+.town-row .pv { font-family: var(--font-mono); font-size: 12px; color: var(--ink-500); }
+
+/* ---- 时间轴 ---- */
+.timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 8px; position: relative; }
+.tl-item { padding: 0 22px; position: relative; }
+.tl-item:first-child { padding-left: 0; }
+.tl-item:last-child { padding-right: 0; }
+.tl-line { position: absolute; top: 15px; left: 0; right: 0; height: 2px; background: var(--line); }
+.tl-prog { position: absolute; top: 0; left: 0; height: 100%; background: linear-gradient(90deg, var(--teal-500), var(--risk-high)); width: 0; transition: width 1.4s cubic-bezier(.16,1,.3,1); }
+.tl-dot {
+  width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 3px solid var(--line);
+  display: grid; place-items: center; font-size: 12px; font-weight: 800; color: var(--ink-400);
+  position: relative; z-index: 2; margin-bottom: 14px;
+}
+.tl-item.done .tl-dot { border-color: var(--teal-500); color: var(--teal-600); background: var(--teal-100); }
+.tl-item.now .tl-dot { border-color: var(--risk-high); color: var(--risk-high); background: #fdecee; animation: pulseDot 2s infinite; }
+.tl-item h4 { margin: 0 0 6px; font-size: 15px; color: var(--navy-900); }
+.tl-item p { margin: 0 0 10px; font-size: 12.5px; color: var(--ink-500); line-height: 1.7; }
+.tl-item .stat { font-family: var(--font-mono); font-size: 11.5px; color: var(--teal-600); background: var(--teal-100); display: inline-block; padding: 3px 9px; border-radius: 7px; }
+
+/* ---- 边界与路线 ---- */
+.limit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.limit-box { background: #fff; border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow-sm); }
+.limit-box h3 { margin: 0 0 14px; font-size: 15px; color: var(--navy-900); display: flex; align-items: center; gap: 8px; }
+.ck { display: flex; gap: 9px; font-size: 13px; color: var(--ink-700); line-height: 1.65; margin-bottom: 10px; }
+.ck i { font-style: normal; flex: 0 0 auto; font-size: 13px; margin-top: 1px; }
+.ck.no i { color: var(--risk-high); }
+.ck.yes i { color: var(--teal-600); }
+.ck b { color: var(--navy-800); }
+
+.roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 6px; }
+.rm { background: linear-gradient(180deg, #fff, var(--blue-50)); border: 1px solid var(--line-soft); border-radius: 12px; padding: 17px 18px; position: relative; }
+.rm .st { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; color: #fff; background: var(--teal-500); padding: 2px 8px; border-radius: 6px; display: inline-block; }
+.rm h4 { margin: 10px 0 5px; font-size: 14px; color: var(--navy-900); }
+.rm p { margin: 0; font-size: 12px; color: var(--ink-500); line-height: 1.65; }
+
+/* ---- 分区雨量气泡 ---- */
+.leaflet-div-icon, .zp-wrap { background: none !important; border: none !important; }
+.zp { position: relative; width: 0; height: 0; }
+.zp-core {
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
+  border-radius: 50%; background: var(--c); border: 2px solid rgba(255,255,255,.92);
+  box-shadow: 0 2px 9px rgba(16,36,58,.3);
+}
+.zp-ring {
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
+  border-radius: 50%; border: 2px solid var(--c); opacity: .55;
+  animation: zpPulse 2.6s ease-out infinite;
+}
+@keyframes zpPulse {
+  0%   { transform: translate(-50%, -50%) scale(.5);  opacity: .9; }
+  100% { transform: translate(-50%, -50%) scale(1.3); opacity: 0; }
+}
+.zp-lab {
+  position: absolute; left: 11px; top: -8px; white-space: nowrap;
+  font-size: 10.5px; font-weight: 700; color: #10243a;
+  background: rgba(255,255,255,.94); padding: 1px 6px; border-radius: 5px;
+  box-shadow: 0 1px 5px rgba(16,36,58,.16);
+}
+.zp-lab b { color: #b3202f; font-family: var(--font-mono); margin-left: 2px; }
+.zp-lab.dim { color: #8496a6; font-weight: 600; background: rgba(255,255,255,.75); }
+
+.chart { width: 100%; height: 330px; }
+@media (max-width: 1080px) {
+  .lv-layout { grid-template-columns: 1fr; }
+  .now-strip { grid-template-columns: repeat(2, 1fr); }
+  .timeline { grid-template-columns: 1fr; gap: 26px; }
+  .limit-grid, .roadmap { grid-template-columns: 1fr; }
+}
+
+.back-btn {
+  display: inline-flex; align-items: center; gap: 4px; margin-right: 12px;
+  font-size: 12.5px; font-weight: 700; color: var(--navy-700);
+  background: rgba(16,60,96,.06); border: 1px solid rgba(16,60,96,.14);
+  border-radius: 8px; padding: 5px 11px; text-decoration: none; transition: .18s;
+}
+.back-btn:hover { background: rgba(16,60,96,.12); }
+.api-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.api-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11.5px; color: #2c4a63; background: rgba(255,255,255,.72);
+  border: 1px solid rgba(35,80,115,.16); border-radius: 999px; padding: 4px 11px 4px 5px;
+}
+.api-chip i {
+  font-style: normal; font-family: var(--font-mono); font-size: 9.5px; font-weight: 700;
+  letter-spacing: .04em; color: #fff; background: var(--teal-600);
+  border-radius: 999px; padding: 1px 6px;
+}
+</style>
+</head><body><header class="topbar"><div class="topbar-inner"><a class="back-btn" href="index.html" onclick="if(history.length>1){history.back();return false;}" title="返回上一页">← 返回</a><a class="brand" href="index.html"><span class="brand-mark">港</span><span>雨潮水浸风险研判<span class="brand-sub"> · 答辩成果</span></span></a><nav class="nav-links"><a href="index.html">叙事</a><a href="dashboard.html">数据看板</a><a href="data-hub.html">数据实证</a><a href="gis.html">空间分析</a><a href="live.html" class="active">实时研判</a></nav></div></header><div class="live-strip"><div class="inner"><span class="live-dot"></span><span>实时连接</span><span class="sep"></span><span>天文台观测 <b id="stObs">--:--</b></span><span class="sep"></span><span>本页刷新 <b id="stClock">--:--:--</b></span><span class="sep"></span><span id="stWarn" class="src">警告信号加载中</span><span class="spacer"></span><span class="src" id="stSrc">数据 HKO Open Data · 底图 © 地政总署</span></div></div><div class="wrap"><section class="lv-hero"><span class="eyebrow">实时数据 · 香港天文台开放数据 · 地政总署底图</span><h1>全港 18 区实时雨量<br>与 <em>5,517 个 500 米网格</em>的风险对照</h1><p class="lead">
+ 数据来自香港天文台开放数据接口（分区雨量、气温、湿度、警告信号、潮汐预报），底图为地政总署
+ 「香港地图服务」瓦片。第 1 节是用当前雨量算出的风险场，第 2 节给定未来两小时雨量与潮位重算，
+ 第 3 节给出雨量—风险的响应曲线。所有概率为<b>相对风险排序</b>，未经实测水浸校准。
+ </p><div class="api-row"><span class="api-chip"><i>API</i>天文台 rhrread · 18 区雨量／气温／湿度</span><span class="api-chip"><i>API</i>天文台 warninginfo · 暴雨警告信号</span><span class="api-chip"><i>API</i>天文台 HHOT · 大埔滘潮汐预报</span><span class="api-chip"><i>MAP</i>地政总署「香港地图服务」瓦片</span></div><div class="now-strip"><div class="now-box" style="--ac:#2c6fa8"><div class="k">当前最大分区雨量 <span class="live-tag">LIVE</span></div><div class="v"><span id="kRain">--</span><small>mm/h</small></div><div class="s" id="kRainSub">过去 1 小时</div></div><div class="now-box" style="--ac:#2a9d8f"><div class="k">全港气温</div><div class="v"><span id="kTemp">--</span><small>°C</small></div><div class="s" id="kTempSub">天文台总部</div></div><div class="now-box" style="--ac:#e89a3c"><div class="k">相对湿度</div><div class="v"><span id="kHum">--</span><small>%</small></div><div class="s">饱和程度影响下渗能力</div></div><div class="now-box" style="--ac:#7c5cbf"><div class="k">实时潮位 <span class="live-tag">LIVE</span></div><div class="v"><span id="kDay">--</span><small>m</small></div><div class="s" id="kDaySub">大埔滘站 · 天文台预报</div></div><div class="now-box" style="--ac:#e63946"><div class="k">暴雨警告</div><div class="v" id="kWarn" style="font-size:21px">--</div><div class="s" id="kWarnSub">天文台信号</div></div></div></section><section class="lsec" id="lv-now"><div class="lsec-head"><span class="lsec-num">01</span><div><h2>现在 · 全港实时雨量与风险场</h2><p>18 个分区雨量取自天文台每小时观测；网格颜色是把当前雨量代入响应面后算出的相对风险。页面每 5 分钟自动重取一次，取数失败时沿用上一份结果并标注时间。</p></div></div><div class="lv-layout"><div class="map-card"><div id="mapNow"></div><div class="map-corner"><div>格网 <b>5,517</b> × 500 m</div><div>更新 <b id="mcUpd">--:--</b></div><div>雨量 <b id="mcRain">--</b> mm/h</div></div><div class="map-hint" id="mapHint">当前无降雨，未达到着色阈值</div><div class="map-legend"><div>相对风险 · 按全港分位着色</div><div class="bar" style="background:linear-gradient(90deg,#f2f9fd,#cbe6f2,#ffe1a8,#f5b06a,#e4623c,#9c1b28)"></div><div class="rng"><span>全港中位数</span><span>前 2%</span></div></div></div><aside class="panel"><div class="pcard"><h3>分区雨量排行</h3><div class="sub">过去 1 小时 · 毫米 · 数据实时拉取</div><div class="zone-list" id="zoneList"></div></div><div class="pcard"><h3>当前风险汇总</h3><div class="sub">以实时雨强持续 2 小时为假设</div><div class="res-grid"><div class="res-box hi"><div class="k">高风险网格<small style="font-weight:600;color:#8a3b3b"> 前 10%</small></div><div class="v" id="rHi">--<small>个</small></div></div><div class="res-box"><div class="k">覆盖人口</div><div class="v" id="rPop">--<small>万</small></div></div></div></div></aside></div></section><section class="lsec" id="lv-forecast"><div class="lsec-head"><span class="lsec-num">02</span><div><h2>未来两小时 · 情景推演</h2><p>拖动滑块设定未来 2 小时雨量与潮位，模型按 140.9 万条「雨量—地形—是否受淹」样本学到的响应关系逐格重算，并折算成受影响人口与优先巡查网格。<b>未来雨量由使用者给定，模型不预报降雨。</b></p></div></div><div class="lv-layout"><div class="map-card"><div id="mapFc"></div><div class="map-corner"><div>情景 <b id="fcName">无雨</b></div><div>雨量 <b id="fcRain">0</b> mm/2h</div><div>潮位 <b id="fcTide">--</b> m</div></div><div class="map-legend"><div>2 小时后相对风险 · 按分位着色</div><div class="bar" style="background:linear-gradient(90deg,#f2f9fd,#cbe6f2,#ffe1a8,#f5b06a,#e4623c,#9c1b28)"></div><div class="rng"><span>全港中位数</span><span>前 2%</span></div></div></div><aside class="panel"><div class="pcard"><h3>情景设定</h3><div class="sub" id="tideNote">潮位取自天文台潮汐预报</div><div class="ctrl"><div class="ctrl-lab"><span>未来 2 小时雨量</span><b><span id="vRain">0</span> mm</b></div><input type="range" id="sRain" min="0" max="140" step="5" value="0"><div class="presets"><button class="preset on" data-r="0">无雨</button><button class="preset" data-r="60">黄雨</button><button class="preset" data-r="100">红雨</button><button class="preset" data-r="140">黑雨</button></div><button class="replay" id="replay23"><span class="rp-ico">◷</span>回放 2023·09·08 黑雨（历史最强事件）
+ </button></div><div class="ctrl"><div class="ctrl-lab"><span>潮位（天文台预报）</span><b><span id="vTide">--</span> m</b></div><input type="range" id="sTide" min="0.3" max="3.2" step="0.1" value="1.5"></div></div><div class="pcard"><h3>推演结果</h3><div class="sub">按全港相对分位，前 10% 且概率 ≥ 4.5% 计为高风险</div><div class="res-grid"><div class="res-box hi"><div class="k">受影响人口</div><div class="v" id="fPop">--<small>万</small></div></div><div class="res-box"><div class="k">高风险网格</div><div class="v" id="fHi">--<small>个</small></div></div></div><div class="res-box" style="margin-top:10px"><div class="k">其中前 2%（优先巡查）</div><div class="v" id="fTop">--<small>个</small></div></div><div class="town-list" id="townList" style="margin-top:14px"></div></div></aside></div></section><section class="lsec" id="lv-curve"><div class="lsec-head"><span class="lsec-num">03</span><div><h2>雨量 → 风险，是一条什么样的曲线</h2><p>同样一场雨，落在低洼填海区与落在半山坡地，算出的风险相差约一个数量级。这条曲线是推演滑块的计算依据。</p></div></div><div class="lv-layout" style="grid-template-columns:1fr 372px"><div class="map-card" style="padding:20px 22px"><div class="chart" id="curveChart"></div></div><aside class="panel"><div class="pcard"><h3>怎么读这张图</h3><div class="sub">横轴 · 未来 2 小时雨量　纵轴 · 受淹概率</div><div class="ck yes"><i>●</i><span><b>红色（低洼格）</b>：雨量过 50 mm/2h 后陡升，100 mm 时已超过 70%——这就是 2023 年黑雨时柴湾、黄大仙的处境。</span></div><div class="ck yes"><i>●</i><span><b>蓝色（坡地格）</b>：同样的雨，概率不到 15%。水来了但站不住。</span></div><div class="ck"><i>●</i><span>两条线的<b>间距</b>就是地形与排水能力的作用，也是「按区给不同预警等级」的依据。</span></div></div><div class="pcard"><h3>模型口径</h3><div class="sub">透明逻辑响应面 · 非黑箱</div><div class="ck"><i>·</i><span>训练样本 <b>140.9 万</b>条（2h 窗口），正例率 4.9%</span></div><div class="ck"><i>·</i><span>训练集 AUC <b>0.894</b>，留出集 AUC <b>0.854</b></span></div><div class="ck"><i>·</i><span>响应面系数与量化台阶均可在页面源码中逐项核对</span></div></div></aside></div></section><section class="lsec" id="lv-time"><div class="lsec-head"><span class="lsec-num">04</span><div><h2>过去 → 现在 → 未来，一条链上的三件事</h2><p>三个环节的分工：历史数据给出先验，实时数据更新当前状态，情景推演给出条件结果。<b>降雨预报不在本研究的范围内。</b></p></div></div><div class="timeline"><div class="tl-line"><div class="tl-prog" id="tlProg"></div></div><div class="tl-item done"><div class="tl-dot">1</div><h4>过去 · 8 年 56 个事件日</h4><p>2018–2026 年红雨与黑雨事件共 56 天，2,905,896 条网格-时段样本，标出 1,339 个受淹网格、29 处可核证记录点。这是模型的训练基础。</p><span class="stat">56 天 · 1,339 网格 · 29 点位</span></div><div class="tl-item now"><div class="tl-dot">2</div><h4>现在 · 每小时的实时雨量</h4><p>天文台 18 区雨量、气温、湿度、警告信号每 5 分钟取一次，代入同一套响应关系，得到当前全港的风险场。</p><span class="stat" id="tlNowStat">实时刷新 · 18 区</span></div><div class="tl-item"><div class="tl-dot">3</div><h4>未来 · 2 小时情景推演</h4><p>给定未来 2 小时雨量与潮位，逐格重算相对风险并按人口加权。降雨落区与强度需由外部给定，本版不做降雨预报。</p><span class="stat">2 h 降雨窗口 · 可交互</span></div></div></section><section class="lsec" id="lv-limit" style="padding-bottom:80px"><div class="lsec-head"><span class="lsec-num">05</span><div><h2>已经能做到什么，还差什么</h2><p>左边是当前版本实际具备的能力，右边是尚未解决的环节。</p></div></div><div class="limit-grid"><div class="limit-box"><h3>✅ 现在就能做到的</h3><div class="ck yes"><i>✓</i><span><b>实时接入</b>天文台分区雨量、气温、湿度、警告信号、潮汐预报，页面打开即刷新</span></div><div class="ck yes"><i>✓</i><span><b>逐格评分</b>5,517 个 500 米网格，2 小时降雨窗口，响应面系数全部写在页面源码里</span></div><div class="ck yes"><i>✓</i><span><b>人口折算</b>把网格风险按人口加权，得到受影响人口与靠前网格</span></div><div class="ck yes"><i>✓</i><span><b>情景对比</b>无雨/黄雨/红雨/黑雨四档切换，同屏比较</span></div><div class="ck yes"><i>✓</i><span><b>数据可复现</b>天文台与地政总署均为公开接口，底图与网格可离线核对</span></div></div><div class="limit-box"><h3>⚠️ 还差的环节</h3><div class="ck no"><i>✕</i><span><b>两小时降雨的<u>落区与强度</u>预报</b>——这是气象问题，不是本研究的范围。目前只能由使用者给定情景，或用天文台 9 天预报与特别天气提示做区间约束</span></div><div class="ck no"><i>✕</i><span><b>雷达回波外推</b>：天文台雷达图为图片序列，需先解出 dBZ 栅格才能做光流外推，本版未实现</span></div><div class="ck no"><i>✕</i><span><b>渠务署实时水位与泵站状态</b>：排水能力是动态的，现在用的是静态距离代理</span></div><div class="ck no"><i>✕</i><span><b>正例偏少</b>：56 个事件日、1,339 个命中网格，山区与离岛样本尤其稀疏</span></div></div></div><div class="note note-blue" style="margin-top:22px"><span class="note-icon">i</span><span>页面所有概率均为<b>弱监督相对风险</b>，用于排序与情景比较，<b>不等同于实测水浸概率</b>。潮位数据为大埔滘站预报值，非全港统一水位。</span></div></section></div><footer class="footer"><div class="container">
+ 数据来源：<strong>香港天文台开放数据 API</strong>（rhrread / warninginfo / HHOT）· 底图 <strong>© 香港特别行政区政府地政总署</strong> · 网格与标签来自交付包 v10.3
+ </div></footer>
+<script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" onerror="(function(){var a=['https://unpkg.com/leaflet@1.9.4/dist/leaflet.js','vendor/leaflet.js'],i=0;function go(){if(i>=a.length)return;var s=document.createElement('script');s.src=a[i++];s.onerror=go;document.head.appendChild(s)}go()})()"></script>
+<script>
+/* ============================================================
+ * 共用工具：主题、图表、动画、灯箱
+ * ============================================================ */
+
+const PALETTE = {
+  navy: '#14395b', navyDeep: '#0f2a44', blue: '#2c6fa8', blueLight: '#4a90c2',
+  teal: '#2a9d8f', tealLight: '#4fd1c5',
+  high: '#e63946', mid: '#e89a3c', low: '#2a9d8f',
+  ink: '#2b4258', inkLight: '#5a6f83', line: '#dbe5ee',
+  bg: '#ffffff',
+};
+
+const ECHARTS_FONT = '"PingFang SC","Microsoft YaHei",system-ui,sans-serif';
+
+/* 统一图表基础配置 */
+function chartBase() {
+  return {
+    textStyle: { fontFamily: ECHARTS_FONT, color: PALETTE.ink },
+    animationDuration: 900,
+    animationEasing: 'cubicOut',
+    grid: { left: 52, right: 24, top: 46, bottom: 44, containLabel: true },
+    tooltip: {
+      backgroundColor: 'rgba(15,42,68,.95)', borderWidth: 0,
+      textStyle: { color: '#fff', fontSize: 12.5, fontFamily: ECHARTS_FONT },
+      padding: [10, 14], extraCssText: 'border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.2)',
+    },
+  };
+}
+
+/* 初始化所有图表，响应式 */
+const _charts = [];
+function initChart(el, option) {
+  if (!el) return null;
+  const c = echarts.init(el, null, { renderer: 'canvas' });
+  c.setOption({ ...chartBase(), ...option });
+  _charts.push(c);
+  return c;
+}
+window.addEventListener('resize', () => _charts.forEach(c => c.resize()));
+
+/* 滚动揭示 */
+function setupReveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(e => e.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(e => io.observe(e));
+}
+
+/* 数字滚动 */
+function animateCounter(el, target, suffix = '') {
+  const dur = 1400, start = performance.now();
+  const step = (now) => {
+    const p = Math.min((now - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    const val = Math.round(target * eased);
+    el.textContent = val.toLocaleString('en-US') + (p === 1 ? suffix : '');
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function setupCounters(root = document) {
+  const els = root.querySelectorAll('[data-count]');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(e => animateCounter(e, +e.dataset.count, e.dataset.suffix || ''));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        animateCounter(en.target, +en.target.dataset.count, en.target.dataset.suffix || '');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  els.forEach(e => io.observe(e));
+}
+
+/* 灯箱 */
+function setupLightbox() {
+  const lb = document.getElementById('lightbox');
+  const img = document.getElementById('lbImg');
+  if (!lb) return;
+  document.querySelectorAll('[data-zoom]').forEach(el => {
+    el.addEventListener('click', () => { img.src = el.src; lb.classList.add('open'); });
+  });
+  const close = () => lb.classList.remove('open');
+  document.getElementById('lbClose')?.addEventListener('click', close);
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+}
+
+/* 导航高亮（只处理 # 锚点链接，页面跳转链接与带查询参数的链接不参与） */
+function setupNavHighlight() {
+  const links = document.querySelectorAll('.nav-links a');
+  if (!links.length) return;
+  const sections = [...links]
+    .map(a => (a.getAttribute('href') || '').split('?')[0])
+    .filter(h => h.startsWith('#') && h.length > 1)
+    .map(h => { try { return document.querySelector(h); } catch (e) { return null; } })
+    .filter(Boolean);
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        links.forEach(a => {
+          const h = (a.getAttribute('href') || '').split('?')[0];
+          a.classList.toggle('active', h === '#' + en.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => io.observe(s));
+}
+
+/* 通用小工具 */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function el(html) { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function pct(n) { return (n * 100).toFixed(1) + '%'; }
+
+/* 让站内页面跳转继承当前查询参数（线上分享的 sharecode 必须保留，否则 403） */
+function inheritQueryOnNav() {
+  const qs = window.location.search;
+  if (!qs) return;
+  document.querySelectorAll('a[href]').forEach(a => {
+    const href = a.getAttribute('href');
+    // 只处理本项目的页面锚点，跳过外部链接、锚点、资源
+    if (/^(index|dashboard|data-hub|gis|live)\.html(#.*)?$/.test(href)) {
+      a.setAttribute('href', href + (href.includes('?') ? '&' : '?') + qs.slice(1));
+    }
+  });
+}
+
+/* 页面通用初始化 */
+function initCommon() {
+  inheritQueryOnNav();
+  setupReveal();
+  setupCounters();
+  setupLightbox();
+  setupNavHighlight();
+}
+</script>
+<script defer src="assets/pack.js?v=29210ca3"></script>
+<script defer src="pack-live.1.js?v=dc6c4eca"></script><script defer src="pack-live.2.js?v=6ffa580e"></script><script defer src="pack-live.js?v=f34cc513"></script>
+<script defer src="assets/live.js?v=47cbe92f"></script>
+</body></html>
