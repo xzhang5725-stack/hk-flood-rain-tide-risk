@@ -7,6 +7,9 @@
 ![Grids](https://img.shields.io/badge/grids-5%2C517_%C3%97_500m-8957e5?style=flat-square)
 ![Site](https://img.shields.io/badge/site-5_pages_%C2%B7_static-d29922?style=flat-square)
 ![Docs](https://img.shields.io/badge/docs-%E4%B8%AD%E6%96%87-cf222e?style=flat-square)
+![Live](https://img.shields.io/badge/live-GitHub_Pages-0b7285?style=flat-square)
+
+**在线看站点 → <https://xzhang5725-stack.github.io/hk-flood-rain-tide-risk/>**
 
 > 香港的暴雨警告以**全港**为发布单元，它回答"要不要停课停工"，不回答"哪个社区危险"。
 > 本项目用**全部公开数据**，把判断下沉到 **500 m 网格 → 211 个规划统计小区**，产出一套**社区相对风险排序**——并明确写清它只能当核查线索，不能当预警结论。
@@ -160,6 +163,10 @@ hk-flood-rain-tide-risk/
 ---
 
 ## 快速开始
+
+**在线直接看**：<https://xzhang5725-stack.github.io/hk-flood-rain-tide-risk/>（GitHub Pages，无需安装）
+
+**本地跑**：
 
 ```bash
 git clone https://github.com/xzhang5725-stack/hk-flood-rain-tide-risk.git
